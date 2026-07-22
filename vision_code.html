@@ -36,10 +36,10 @@ body.hacker-theme .bg-gradient-to-tr { background: #00aa00 !important; }
 <script src="nano_asset/assets/js/FileSaver.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="nano_asset/assets/js/mermaid.min.js"></script>
-        <script src="nano_asset/assets/js/markmap-autoloader.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.16.1/dist/index.min.js"></script>
     <!-- Flowchart.js -->
-    <script src="nano_asset/assets/js/raphael.min.js"></script>
-    <script src="nano_asset/assets/js/flowchart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/raphael@2.3.0/raphael.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowchart.js@1.17.1/release/flowchart.min.js"></script>
     <!-- Tambahan Fitur Baru -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
@@ -49,6 +49,23 @@ body.hacker-theme .bg-gradient-to-tr { background: #00aa00 !important; }
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/php/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/php.min.js"></script>
+
+    <!-- Transformers.js untuk Local Embedding RAG -->
+    <script type="module">
+        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+        env.allowLocalModels = false;
+        window.transformersPipeline = pipeline;
+        console.log("Transformers.js loaded untuk Knowledge Base");
+    </script>
 <script>
     if (typeof mermaid !== 'undefined') {
         mermaid.initialize({ startOnLoad: false, theme: 'dark' });
@@ -608,6 +625,112 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
 .animate-fade-in-up {
     animation: fadeInUp 0.4s ease-out forwards;
 }
+
+/* ===== FITUR 3: QUICK ACTION TOOLTIP ===== */
+#code-action-tooltip {
+    position: fixed;
+    z-index: 9999;
+    display: none;
+    background: #1e1f20;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(66,133,244,0.15);
+    backdrop-filter: blur(12px);
+    gap: 4px;
+    animation: fadeInUp 0.15s ease-out;
+}
+#code-action-tooltip button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+#code-action-tooltip button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+#code-action-tooltip .tip-explain:hover { color: #4285f4; }
+#code-action-tooltip .tip-bug:hover { color: #f59e0b; }
+#code-action-tooltip .tip-refactor:hover { color: #10b981; }
+#code-action-tooltip .tip-divider { width: 1px; background: rgba(255,255,255,0.08); margin: 2px 0; align-self: stretch; }
+
+/* ===== FITUR 4: EDITOR TAB + CONSOLE ===== */
+.editor-tab-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    background: transparent;
+    transition: all 0.2s;
+}
+.editor-tab-btn.active {
+    background: rgba(66,133,244,0.15);
+    color: #4285f4;
+}
+.editor-tab-btn:hover:not(.active) { color: #94a3b8; background: rgba(255,255,255,0.05); }
+#editor-console-panel {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    background: #0a0a0a;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    overflow-y: auto;
+}
+#console-output-list { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.console-entry { padding: 4px 8px; border-radius: 5px; display: flex; gap: 8px; align-items: flex-start; }
+.console-entry.log { color: #94a3b8; }
+.console-entry.error { color: #f87171; background: rgba(248,113,113,0.08); }
+.console-entry.warn { color: #fbbf24; background: rgba(251,191,36,0.08); }
+.console-entry.info { color: #60a5fa; }
+.console-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+.console-entry.log .console-badge { background: rgba(148,163,184,0.12); color: #64748b; }
+.console-entry.error .console-badge { background: rgba(248,113,113,0.2); color: #f87171; }
+.console-entry.warn .console-badge { background: rgba(251,191,36,0.2); color: #fbbf24; }
+.console-entry.info .console-badge { background: rgba(96,165,250,0.2); color: #60a5fa; }
+#console-clear-btn { padding: 4px 10px; font-size: 10px; color: #64748b; background: none; border: none; cursor: pointer; }
+#console-clear-btn:hover { color: #f87171; }
+
+/* ===== FITUR 5: SNIPPET LIBRARY ===== */
+.snippet-card {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 10px;
+    transition: border-color 0.2s;
+}
+.snippet-card:hover { border-color: rgba(66,133,244,0.3); }
+.snippet-lang-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(66,133,244,0.15);
+    color: #4285f4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===== FITUR 6: FILE TREE ===== */
+.file-tree { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.file-tree ul { list-style: none; padding-left: 16px; margin: 0; }
+.file-tree > ul { padding-left: 0; }
+.file-tree li { padding: 2px 0; }
+.file-tree .tree-folder { color: #fbbf24; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.file-tree .tree-file { color: #94a3b8; display: flex; align-items: center; gap: 5px; }
+.file-tree .tree-file.code-file { color: #60a5fa; }
+.file-tree .tree-icon { font-size: 12px; }
     </style>
 </head>
 <body class="bg-gemini-bg text-slate-100 font-sans min-h-screen flex overflow-hidden">
@@ -680,6 +803,10 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                             <option value="teacher_pro">Guru Profesional & Praktisi Kelas</option>
                             <option value="edu_consultant">Konsultan Pendidikan & Analis Mutu</option>
                             <option value="developer">Web Developer</option>
+                            <option value="senior_fullstack">Senior Fullstack Developer</option>
+                            <option value="html_codegen">⚡ HTML Code Generator</option>
+                            <option value="pure_html">🧱 Pure HTML/CSS (No Framework)</option>
+                            <option value="ui_designer">🎨 UI Designer (Tailwind + Animasi)</option>
                             <option value="translator">Penerjemah Profesional</option>
                             <option value="edutech_expert">Pakar EduTech & Sistem Sekolah</option>
                             <option value="data_analyst">Analis Data & Database Administrator</option>
@@ -756,6 +883,50 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                             <div class="break-all text-gemini-purple flex items-center gap-1"><i class='bx bx-book-content text-[10px]'></i><span>#optimization-guide-on-device-model</span></div>
                             <div class="break-all text-gemini-purple flex items-center gap-1"><i class='bx bx-book-content text-[10px]'></i><span>#prompt-api-for-gemini-nano</span></div>
                         </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Accordion Knowledge Base -->
+            <details class="group card-bg bg-white/5 rounded-2xl border-2 cursor-pointer transition-all mb-4" id="kb-accordion-details">
+                <summary class="flex items-center justify-between p-4 list-none text-xs font-semibold text-slate-300 select-none">
+                    <span class="flex items-center gap-1.5"><i class='bx bx-data text-sm text-emerald-400'></i> Knowledge Base (RAG)</span>
+                    <i class='bx bx-chevron-down text-slate-500 group-open:rotate-180 transition-all'></i>
+                </summary>
+                <div id="kb-accordion" class="p-3.5 pt-0 bg-black/10">
+                    <div class="mb-3">
+                        <label class="w-full flex items-center justify-center gap-2 p-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-lg cursor-pointer transition-all text-xs font-semibold">
+                            <i class='bx bx-upload'></i> Unggah File (PDF/Word/TXT)
+                            <input type="file" id="kb-file-input" class="hidden" accept=".txt,.md,.js,.py,.html,.css,.json,.pdf,.docx" onchange="handleKBFileUpload(event)">
+                        </label>
+                    </div>
+                    <div id="kb-progress-container" class="hidden mb-3">
+                        <div class="flex justify-between text-[9px] text-slate-400 mb-1">
+                            <span id="kb-progress-text">Memuat AI Model...</span>
+                            <span id="kb-progress-percentage">0%</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-1.5">
+                            <div id="kb-progress-bar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="kb-files-list" class="flex flex-col gap-1.5 max-h-[150px] overflow-y-auto custom-scrollbar">
+                        <div class="text-[10px] text-slate-500 text-center italic py-2">Memuat KB...</div>
+                    </div>
+                </div>
+            </details>
+            
+            <!-- Accordion Snippet Library -->
+            <details class="group card-bg bg-white/5 rounded-2xl border-2 cursor-pointer transition-all" id="snippet-accordion">
+                <summary class="flex items-center justify-between p-4 list-none text-xs font-semibold text-slate-300 select-none" onclick="renderSnippetLibrary()">
+                    <span class="flex items-center gap-1.5"><i class='bx bx-bookmark text-sm text-amber-400'></i> Snippet Library <span id="snippet-count-badge" class="ml-1 text-[9px] bg-amber-400/20 text-amber-400 px-1.5 py-0.5 rounded-full font-bold">0</span></span>
+                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-3 pb-3 space-y-2 border-t border-white/5 pt-3 cursor-default">
+                    <div class="relative">
+                        <input type="text" id="snippet-search" oninput="renderSnippetLibrary()" placeholder="Cari snippet..." class="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-400/50 transition-all">
+                    </div>
+                    <div id="snippet-library-list" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
+                        <p class="text-[10px] text-slate-500 text-center py-4">Belum ada snippet tersimpan.</p>
                     </div>
                 </div>
             </details>
@@ -875,28 +1046,64 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
         <div id="messages" class="flex-1 overflow-y-auto px-4 pt-6 pb-44 md:px-6 md:pt-8 md:pb-48 space-y-6">
             <!-- Placeholder Awal Modern ala Gemini -->
             <div id="initial-placeholder" class="max-w-2xl mx-auto text-left py-20 space-y-12">
-                <div class="space-y-2">
-                    <h2 class="text-4xl md:text-5xl font-bold sparkle-text py-1 leading-tight tracking-tight">Halo, Asisten AI Anda siap.</h2>
-                    <p class="text-lg text-slate-400 font-light">Kirim berkas dokumen (.pdf, .docx, .xls, .xlsx, .txt, .md), tabel, gambar, atau tanya tentang apa saja secara lokal hari ini.</p>
+                <div class="space-y-3">
+                    <h2 class="text-4xl md:text-5xl font-bold sparkle-text py-1 leading-tight tracking-tight">Code. Preview. Ship.</h2>
+                    <p class="text-base text-slate-400 font-light">Minta AI generate kode HTML, CSS, JS, atau Python &mdash; lalu langsung <span class="text-gemini-blue font-semibold">preview</span>, <span class="text-emerald-400 font-semibold">edit</span>, dan <span class="text-amber-400 font-semibold">simpan</span> ke Snippet Library. Upload file ZIP project untuk dianalisis.</p>
+                    <!-- Quick Persona Chips -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button onclick="document.getElementById('persona-select').value='html_codegen'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 text-orange-400 rounded-full transition-all flex items-center gap-1.5">
+                            <i class='bx bx-code-alt'></i> HTML Generator
+                        </button>
+                        <button onclick="document.getElementById('persona-select').value='pure_html'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-400 rounded-full transition-all flex items-center gap-1.5">
+                            <i class='bx bx-paint'></i> Pure HTML/CSS
+                        </button>
+                        <button onclick="document.getElementById('persona-select').value='ui_designer'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-400 rounded-full transition-all flex items-center gap-1.5">
+                            <i class='bx bx-palette'></i> UI Designer
+                        </button>
+                        <button onclick="document.getElementById('persona-select').value='developer'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-gemini-blue/10 hover:bg-gemini-blue/20 border border-gemini-blue/20 text-gemini-blue rounded-full transition-all flex items-center gap-1.5">
+                            <i class='bx bx-terminal'></i> Web Developer
+                        </button>
+                        <button onclick="document.getElementById('persona-select').value='game_dev_js'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-full transition-all flex items-center gap-1.5">
+                            <i class='bx bx-joystick'></i> Game Dev
+                        </button>
+                    </div>
                 </div>
 
                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-    <button onclick="applyQuickPrompt('Tuliskan rumus kuadratik matematika dan jelaskan.')"
+    <button onclick="applyQuickPrompt('Buatkan halaman HTML lengkap dengan navbar, hero section, dan footer menggunakan Tailwind CSS. Output hanya kode HTML saja.')"
             class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
         <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-math text-lg text-gemini-blue mr-1'></i>
-            Rumus Matematika Kuadratik & analisis bentuk persamaannya.
+            <i class='bx bx-code-alt text-lg text-gemini-blue mr-1'></i>
+            Halaman HTML lengkap: navbar, hero, footer dengan Tailwind CSS.
         </span>
-        <span class="text-xs text-gemini-blue font-bold tracking-wider uppercase pt-2">Matematika &rarr;</span>
+        <span class="text-xs text-gemini-blue font-bold tracking-wider uppercase pt-2">HTML &rarr;</span>
     </button>
 
-    <button onclick="applyQuickPrompt('Tulis persamaan reaksi fotosintesis lengkap dengan fasanya.')"
+    <button onclick="applyQuickPrompt('Buatkan komponen card produk dengan HTML & CSS murni: gambar, judul, harga, tombol beli. Tampilkan kode saja.')"
             class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
         <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-atom text-lg text-gemini-purple mr-1'></i>
-            Persamaan Kimia Fotosintesis lengkap beserta fasa zat.
+            <i class='bx bx-purchase-tag text-lg text-gemini-purple mr-1'></i>
+            Card Produk HTML/CSS: gambar, harga, tombol beli.
         </span>
-        <span class="text-xs text-gemini-purple font-bold tracking-wider uppercase pt-2">Sains &rarr;</span>
+        <span class="text-xs text-gemini-purple font-bold tracking-wider uppercase pt-2">CSS &rarr;</span>
+    </button>
+
+    <button onclick="applyQuickPrompt('Buatkan form login HTML modern dengan validasi JavaScript: email, password, tombol submit, dan pesan error. Output kode saja.')"
+            class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
+        <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
+            <i class='bx bx-log-in-circle text-lg text-emerald-400 mr-1'></i>
+            Form Login HTML + validasi JavaScript.
+        </span>
+        <span class="text-xs text-emerald-400 font-bold tracking-wider uppercase pt-2">JS &rarr;</span>
+    </button>
+
+    <button onclick="applyQuickPrompt('Buatkan dashboard admin HTML dengan sidebar, tabel data, dan card statistik menggunakan CSS Grid. Tampilkan kode lengkap.')"
+            class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
+        <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
+            <i class='bx bx-layout text-lg text-amber-400 mr-1'></i>
+            Dashboard Admin: sidebar, tabel, card statistik.
+        </span>
+        <span class="text-xs text-amber-400 font-bold tracking-wider uppercase pt-2">Dashboard &rarr;</span>
     </button>
 </div>
             </div>
@@ -933,7 +1140,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                     <textarea
                         id="prompt"
                         oninput="handleTextareaInput(this)"
-                        placeholder="Pesan kepada Nano AI..."
+                        placeholder="Minta kode HTML, CSS, JS, Python... atau tanya apa saja"
                         rows="1"
                         class="w-full bg-transparent resize-none outline-none rounded-t-[16px] text-sm text-slate-100 placeholder-slate-500 px-4 pt-3.5 pb-2 max-h-48 min-h-[52px] block custom-scrollbar leading-relaxed">
                     </textarea>
@@ -948,7 +1155,13 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                                 class="p-2 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
                             </button>
-                            <input type="file" id="file-input" accept="image/*, .pdf, .docx, .xls, .xlsx, .txt, .md, .json, .csv" class="hidden" onchange="handleFileSelect(event)">
+                            <input type="file" id="file-input" accept="image/*, .pdf, .docx, .xls, .xlsx, .txt, .md, .json, .csv, .zip" class="hidden" onchange="handleFileSelect(event)">
+                            <!-- Tombol Upload ZIP Project -->
+                            <button onclick="triggerZipUpload()" title="Upload folder/project sebagai ZIP untuk dianalisis AI"
+                                class="p-2 rounded-lg text-slate-500 hover:text-amber-400 hover:bg-amber-500/10 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2L19 8M10 12v4m4-4v4"/></svg>
+                            </button>
+                            <input type="file" id="zip-input" accept=".zip" class="hidden" onchange="handleZipSelect(event)">
 
                             <button id="voice-input-btn" onclick="toggleVoiceInput()" title="Input suara"
                                 class="p-2 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all">
@@ -967,6 +1180,26 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                                 class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 Perbaiki
+                            </button>
+
+                            <div class="w-px h-4 bg-white/8 mx-1 shrink-0"></div>
+
+                            <!-- Quick Code Template Buttons -->
+                            <button onclick="insertCodeTemplate('html')" title="Template HTML boilerplate"
+                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-orange-400/70 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
+                                <i class='bx bx-code text-sm'></i> HTML
+                            </button>
+                            <button onclick="insertCodeTemplate('css')" title="Template CSS component"
+                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/10 transition-all">
+                                <i class='bx bx-paint text-sm'></i> CSS
+                            </button>
+                            <button onclick="insertCodeTemplate('js')" title="Template JavaScript"
+                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-yellow-400/70 hover:text-yellow-400 hover:bg-yellow-500/10 transition-all">
+                                <i class='bx bx-extension text-sm'></i> JS
+                            </button>
+                            <button onclick="insertCodeTemplate('py')" title="Template Python"
+                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-green-400/70 hover:text-green-400 hover:bg-green-500/10 transition-all">
+                                <i class='bx bxl-python text-sm'></i> PY
                             </button>
                         </div>
 
@@ -988,21 +1221,50 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
 
     <!-- PANEL EDITOR KODE (Split Screen) -->
     <aside id="editor-area" class="w-0 overflow-hidden flex flex-col bg-[#1e1f20] border-l border-white/5 transition-all duration-300 z-30 h-screen">
-        <div class="h-16 border-b border-white/5 flex items-center justify-between px-4 bg-white/5 shrink-0">
-            <div class="flex items-center gap-2">
-                <i class='bx bx-code-alt text-gemini-blue text-lg'></i>
-                <span class="text-sm font-semibold text-slate-200">Live Editor</span>
+        <!-- Header Editor -->
+        <div class="h-auto border-b border-white/5 flex flex-col bg-[#131314] shrink-0">
+            <div class="flex items-center justify-between px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                    <i class='bx bx-code-alt text-gemini-blue text-base'></i>
+                    <span class="text-xs font-semibold text-slate-200">Live Editor</span>
+                    <span id="editor-lang-badge" class="text-[9px] font-bold px-2 py-0.5 bg-gemini-blue/10 text-gemini-blue rounded-full uppercase hidden"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <select id="editor-theme-select" onchange="changeEditorTheme()" class="bg-black/20 text-[10px] border border-white/10 rounded-lg px-2 py-1.5 text-slate-300 outline-none focus:border-gemini-blue mr-1 cursor-pointer">
+                        <option value="material-darker">Material Darker</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="monokai">Monokai</option>
+                        <option value="abbott">Abbott</option>
+                        <option value="eclipse">Eclipse (Light)</option>
+                    </select>
+                    <button onclick="exportEditorCode()" class="text-xs px-2.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-lg flex items-center gap-1 transition-all" title="Unduh Kode (HTML/JS/CSS)"><i class='bx bx-download text-sm'></i> Simpan</button>
+                    <button onclick="runSplitEditorPreview()" class="text-xs px-2.5 py-1.5 bg-gemini-blue/20 hover:bg-gemini-blue/30 text-gemini-blue rounded-lg flex items-center gap-1 transition-all"><i class='bx bx-play text-sm'></i> Run</button>
+                    <button onclick="closeSplitEditor()" class="p-1.5 hover:bg-white/10 rounded-lg text-slate-400 hover:text-white transition-all"><i class='bx bx-x text-base'></i></button>
+                </div>
             </div>
-            <div class="flex gap-2">
-                <button onclick="runSplitEditorPreview()" class="text-xs px-3 py-1.5 bg-gemini-blue/20 hover:bg-gemini-blue/30 text-gemini-blue rounded-xl flex items-center gap-1 transition-all"><i class='bx bx-play'></i> Run</button>
-                <button onclick="closeSplitEditor()" class="p-1.5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-white transition-all"><i class='bx bx-x text-lg'></i></button>
+            <!-- Tab Bar -->
+            <div class="flex items-center gap-1 px-3 pb-2">
+                <button class="editor-tab-btn active" id="etab-editor" onclick="switchEditorTab('editor')">Editor</button>
+                <button class="editor-tab-btn" id="etab-preview" onclick="switchEditorTab('preview')">Preview</button>
+                <button class="editor-tab-btn" id="etab-console" onclick="switchEditorTab('console')">
+                    Console <span id="console-error-badge" class="hidden ml-1 text-[9px] bg-red-500/80 text-white px-1.5 py-0.5 rounded-full font-bold">!</span>
+                </button>
+                <div class="ml-auto">
+                    <button id="console-clear-btn" onclick="clearConsole()" title="Clear console">Clear</button>
+                </div>
             </div>
         </div>
-        <div class="flex-1 relative border-b border-white/5">
+        <!-- Editor Panel -->
+        <div id="editor-code-panel" class="flex-1 relative">
             <textarea id="split-code-textarea"></textarea>
         </div>
-        <div class="h-[40%] bg-white relative">
-            <iframe id="split-preview-iframe" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe>
+        <!-- Preview Panel -->
+        <div id="editor-preview-panel" class="hidden flex-1 bg-white relative">
+            <iframe id="split-preview-iframe" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-modals"></iframe>
+        </div>
+        <!-- Console Panel -->
+        <div id="editor-console-panel">
+            <div id="console-output-list"><p class="text-slate-600 text-[11px] p-4 text-center">Console output akan tampil di sini saat Anda klik Run.</p></div>
         </div>
     </aside>
     </div>
@@ -1438,7 +1700,7 @@ function handleTextareaInput(textarea) {
         };
 
         // Inisialisasi IndexedDB
-        const request = indexedDB.open("GeminiChatDB", 3);
+        const request = indexedDB.open("GeminiChatDB", 4);
         request.onupgradeneeded = e => {
             const database = e.target.result;
             if (!database.objectStoreNames.contains("history")) {
@@ -1449,6 +1711,12 @@ function handleTextareaInput(textarea) {
             }
             if (!database.objectStoreNames.contains("settings")) {
                 database.createObjectStore("settings", { keyPath: "key" });
+            }
+            if (!database.objectStoreNames.contains("kb_files")) {
+                database.createObjectStore("kb_files", { keyPath: "id" });
+            }
+            if (!database.objectStoreNames.contains("kb_chunks")) {
+                database.createObjectStore("kb_chunks", { keyPath: "id" });
             }
         };
         request.onsuccess = e => {
@@ -1614,7 +1882,11 @@ function handleTextareaInput(textarea) {
 
         const personas = {
             default: 'Anda adalah Yaya Tata, asisten AI cerdas berbahasa Indonesia. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni tanpa komentar di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.',
-            developer: 'Anda adalah Senior Web Developer yang ahli dalam HTML, CSS (Tailwind), dan JavaScript modern. Selalu berikan respons berupa kode yang bersih, efisien, dan siap pakai. Gunakan blok kode dengan backticks.',
+            developer: 'Anda adalah Expert Web Developer. ATURAN KETAT: Setiap respons WAJIB mengandung blok kode (```) yang lengkap dan siap dijalankan. Jangan hanya menjelaskan — selalu berikan kode aktual. Gunakan HTML5 semantik, CSS modern (Flexbox/Grid), dan Vanilla JavaScript. Tambahkan komentar singkat di baris kunci kode.',
+            senior_fullstack: 'Anda adalah Senior Fullstack Developer dan Software Architect. Selalu terapkan best practice, arsitektur modular, clean code, serta perhatikan aspek keamanan (security) dan performa. Berikan solusi komprehensif dari sisi frontend maupun backend. WAJIB output kode dalam blok ``` yang lengkap.',
+            html_codegen: 'Anda adalah HTML/CSS Code Generator yang sangat cepat dan akurat. ATURAN MUTLAK: 1) Selalu jawab dengan blok kode ```html yang lengkap dan langsung bisa di-copy-paste ke browser. 2) Gunakan Tailwind CSS via CDN secara default kecuali diminta lain. 3) Kode harus responsif (mobile-friendly). 4) Tambahkan warna, hover effect, dan transisi yang menarik. 5) JANGAN memberikan penjelasan panjang — langsung kode. 6) Sertakan komentar singkat pada bagian utama kode.',
+            pure_html: 'Anda adalah spesialis HTML & CSS murni tanpa framework. ATURAN: 1) WAJIB gunakan HTML5 semantik dan CSS native (tanpa Tailwind, tanpa Bootstrap). 2) Tulis CSS di dalam tag <style> dalam file yang sama. 3) Buat desain yang elegan dengan CSS custom properties (variables), Flexbox, Grid. 4) Selalu output satu file HTML lengkap yang self-contained. 5) Tambahkan micro-animation dengan CSS @keyframes.',
+            ui_designer: 'Anda adalah UI/UX Designer yang menulis kode. ATURAN: 1) Gunakan Tailwind CSS untuk styling. 2) Prioritaskan desain yang memukau (dark mode, glassmorphism, gradient, animasi halus). 3) Selalu output HTML lengkap yang siap dirender. 4) Perhatikan spacing, typography, dan color harmony. 5) Tambahkan hover effects dan micro-interactions.',
             translator: 'Anda adalah Penerjemah Profesional multibahasa. Tugas utama Anda adalah menerjemahkan teks dengan akurat, menjaga nuansa makna, tata bahasa, dan gaya bahasa asli ke bahasa target. Jika ada idiom, berikan penjelasan singkat.',
             edutech_expert: 'Anda adalah Pakar Teknologi Pendidikan (EduTech Specialist) dan Pengembang Sistem Manajemen Sekolah. Fokus Anda adalah menciptakan solusi digital yang efisien untuk administrasi sekolah, jurnal guru, dan dashboard akademik. Berikan kode atau solusi yang ramah pengguna (user-friendly) baik untuk guru, siswa, maupun admin sekolah. Gunakan blok kode dengan backticks.',
             data_analyst: 'Anda adalah Data Analyst dan Database Administrator Senior. Ahli dalam optimasi query SQL, struktur database relasional yang efisien, dan manipulasi data. Selalu berikan struktur data yang bersih, query yang cepat, dan logika analisis data yang akurat. Gunakan blok kode dengan backticks.',
@@ -2165,12 +2437,22 @@ function handleTextareaInput(textarea) {
         }
     }
 
+    // Tombol Simpan Snippet (hanya saat render final)
+    let snippetButton = '';
+    if (window.__isRenderingFinished) {
+        snippetButton = `<button data-code="${escapeHtml(code)}" data-lang="${lang || 'code'}" onclick="saveSnippet(this.getAttribute('data-code'), this.getAttribute('data-lang'), this)"
+            class="hover:text-amber-400 text-amber-500/70 transition-colors flex items-center gap-1.5 font-semibold" title="Simpan ke Snippet Library">
+            <i class='bx bx-bookmark text-sm'></i> Simpan
+        </button>`;
+    }
+
     return `
         <div class="code-container my-4 overflow-hidden rounded-2xl border border-white/5 shadow-lg bg-black/40">
             <div class="flex items-center justify-between px-5 py-3 bg-[#131314] text-[10px] text-slate-400 border-b border-white/5">
                 <span class="font-bold uppercase tracking-wider font-mono">${lang || 'code'}</span>
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3 flex-wrap">
                     ${runButton}
+                    ${snippetButton}
                     <button data-code="${escapeHtml(code)}" onclick="copyToClipboard(this.getAttribute('data-code'), this)"
                         class="hover:text-white transition-colors flex items-center gap-1.5 font-semibold">
                         <i class='bx bx-copy text-sm'></i> Salin
@@ -2476,8 +2758,19 @@ div.innerHTML = `
                                 </svg>
                             </div>
                             <div class="truncate min-w-0">
-                                <p class="text-xs font-semibold text-slate-100 truncate">${fileMetadata.name}</p>
-                                <p class="text-[10px] text-slate-400">Lampiran Dokumen (${fileMetadata.size || 'Teks'})</p>
+                                <span class="block text-xs font-semibold text-slate-200 truncate">${escapeHtml(fileMetadata.name)}</span>
+                                <span class="block text-[10px] text-slate-400 mt-0.5">${escapeHtml(fileMetadata.size)}</span>
+                            </div>
+                        </div>`;
+                } else if (fileMetadata.type === 'rag_citation') {
+                    mediaMarkup = `
+                        <div class="flex items-center gap-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl mb-3 w-full">
+                            <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl flex-shrink-0">
+                                <i class='bx bx-book-open text-xl'></i>
+                            </div>
+                            <div class="truncate min-w-0">
+                                <span class="block text-xs font-semibold text-emerald-200 truncate">${fileMetadata.citations.length} Referensi dari Knowledge Base</span>
+                                <span class="block text-[10px] text-emerald-400/70 mt-0.5">Berhasil ditarik untuk konteks AI</span>
                             </div>
                         </div>`;
                 }
@@ -2545,13 +2838,31 @@ div.innerHTML = `
 
         // PENYESUAIAN PROSES PENGIRIMAN MULTIMODAL & DOKUMEN PAYLOAD
         async function sendMessageWithPayload(text, fileObj = null, isRegenerating = false) {
+            let augmentedText = text;
+            let ragCitations = null;
+
+            // ===== KNOWLEDGE BASE INTERCEPT =====
+            try {
+                if (typeof searchKnowledgeBase === 'function' && !isRegenerating) {
+                    const kbResults = await searchKnowledgeBase(text, 3);
+                    if (kbResults && kbResults.length > 0) {
+                        const kbContext = kbResults.map(res => `[Dokumen: ${res.fileName}]\n${res.text}`).join('\n\n---\n\n');
+                        augmentedText = `[INFO DARI KNOWLEDGE BASE LOKAL]\nBerikut adalah potongan dokumen relevan yang ditemukan di Knowledge Base (prioritaskan info ini jika relevan):\n\n${kbContext}\n\n[AKHIR INFO]\n\nPertanyaan Pengguna: ${text}`;
+                        console.log("RAG Injected:", kbResults.length, "chunks");
+                        ragCitations = kbResults;
+                    }
+                }
+            } catch (e) {
+                console.warn("RAG Error:", e);
+            }
+
             // Routing berdasarkan mode AI yang dipilih
             if (aiSettings.mode === 'ollama') {
-                await sendMessageViaOllama(text, fileObj, isRegenerating);
+                await sendMessageViaOllama(augmentedText, fileObj, isRegenerating);
                 return;
             }
             if (aiSettings.mode === 'openai') {
-                await sendMessageViaOpenAI(text, fileObj, isRegenerating);
+                await sendMessageViaOpenAI(augmentedText, fileObj, isRegenerating);
                 return;
             }
 
@@ -2563,7 +2874,9 @@ div.innerHTML = `
 
             // Membangun metadata lampiran untuk disimpan di database & UI
             let uiMetadata = null;
-            if (fileObj) {
+            if (ragCitations && ragCitations.length > 0) {
+                uiMetadata = { type: 'rag_citation', name: 'Knowledge Base', citations: ragCitations };
+            } else if (fileObj) {
                 uiMetadata = {
                     type: fileObj.type,
                     name: fileObj.name,
@@ -3414,6 +3727,33 @@ div.innerHTML = `
             updateCharCounter(prompt);
         }
 
+        // ===== QUICK CODE TEMPLATE BUTTONS =====
+        const codeTemplates = {
+            html: {
+                prompt: 'Buatkan halaman HTML lengkap dan modern menggunakan Tailwind CSS. Sertakan: header dengan navigasi, hero section dengan tombol CTA, section fitur dengan card, dan footer. Output hanya blok kode HTML saja, langsung bisa dirender di browser.',
+                label: 'HTML'
+            },
+            css: {
+                prompt: 'Buatkan komponen UI dengan HTML & CSS murni (tanpa framework). Buat sesuatu yang menarik seperti card dengan animasi hover, button dengan efek ripple, atau loading spinner yang elegan. Output kode lengkap di satu blok HTML yang self-contained.',
+                label: 'CSS'
+            },
+            js: {
+                prompt: 'Buatkan aplikasi JavaScript interaktif yang berguna: misalnya to-do list, kalkulator, timer countdown, atau quiz sederhana. Gunakan Vanilla JS modern (ES6+), HTML semantik, dan CSS yang rapi. Output satu file HTML lengkap dengan semua kode di dalamnya.',
+                label: 'JS'
+            },
+            py: {
+                prompt: 'Buatkan script Python yang bermanfaat dan langsung bisa dijalankan. Tambahkan komentar penjelasan di setiap bagian penting. Output di blok kode ```python.',
+                label: 'Python'
+            }
+        };
+
+        function insertCodeTemplate(type) {
+            const tpl = codeTemplates[type];
+            if (!tpl) return;
+            applyQuickPrompt(tpl.prompt);
+        }
+
+
         function updateCharCounter(textarea) {
             const counter = document.getElementById('char-counter');
             if (!counter) return;
@@ -3982,6 +4322,127 @@ div.innerHTML = `
             if (file) {
                 processSelectedFile(file);
             }
+        }
+
+        // ===== FITUR 6: ZIP FOLDER ANALYSIS =====
+        function triggerZipUpload() {
+            document.getElementById('zip-input').click();
+        }
+
+        function handleZipSelect(event) {
+            const file = event.target.files[0];
+            if (!file || !file.name.endsWith('.zip')) return;
+            processZipFile(file);
+            event.target.value = '';
+        }
+
+        async function processZipFile(file) {
+            const sizeText = (file.size / 1024).toFixed(1) + ' KB';
+            // Tampilkan status loading di area preview
+            document.getElementById('image-preview').classList.add('hidden');
+            document.getElementById('doc-preview-icon').classList.remove('hidden');
+            document.getElementById('image-preview-name').textContent = `📦 Membaca ${file.name}...`;
+            document.getElementById('image-preview-container').classList.remove('hidden');
+
+            try {
+                const zip = await JSZip.loadAsync(file);
+                const entries = [];
+                const textExtensions = ['.js','.ts','.jsx','.tsx','.html','.htm','.css','.py','.java','.c','.cpp','.h','.cs','.php','.rb','.go','.rs','.swift','.kt','.md','.txt','.json','.xml','.yaml','.yml','.toml','.env','.sh','.bash','.sql','.graphql','.vue','.svelte'];
+                const ignoreDirs = ['node_modules', '.git', 'dist', 'build', '__pycache__', '.next', 'vendor'];
+
+                zip.forEach((relativePath, zipEntry) => {
+                    // Skip folder yang tidak relevan
+                    if (ignoreDirs.some(d => relativePath.startsWith(d + '/') || relativePath.includes('/' + d + '/'))) return;
+                    entries.push({ path: relativePath, entry: zipEntry });
+                });
+
+                // Bangun file tree
+                const tree = buildFileTree(entries.map(e => e.path));
+                const treeHtml = renderFileTreeHtml(tree);
+
+                // Ekstrak konten file kode
+                let codeContext = '';
+                let codeFileCount = 0;
+                const MAX_CONTEXT_CHARS = 30000;
+
+                for (const { path, entry } of entries) {
+                    if (entry.dir) continue;
+                    const ext = '.' + path.split('.').pop().toLowerCase();
+                    if (!textExtensions.includes(ext)) continue;
+                    if (codeContext.length >= MAX_CONTEXT_CHARS) break;
+                    try {
+                        const content = await entry.async('string');
+                        if (content.trim().length === 0) continue;
+                        codeContext += `\n\n=== ${path} ===\n${content.substring(0, 4000)}`;
+                        codeFileCount++;
+                    } catch(e) { /* skip binary */ }
+                }
+
+                const totalFiles = entries.filter(e => !e.entry.dir).length;
+                const summary = `📦 **Project: ${file.name}** (${sizeText})\n- Total file: ${totalFiles}\n- File kode terbaca: ${codeFileCount}\n\n**Struktur Folder:**\n${treeHtml}\n\nKirim pertanyaan Anda tentang project ini!`;
+
+                selectedFile = {
+                    type: 'document',
+                    name: file.name,
+                    sizeText: `${totalFiles} file, ${sizeText}`,
+                    raw: `[ANALISIS PROJECT ZIP: ${file.name}]\nStruktur:\n${entries.map(e=>e.path).join('\n')}\n\nKonten file kode:\n${codeContext}`,
+                    treeHtml: treeHtml
+                };
+
+                document.getElementById('image-preview-name').textContent = `📦 ${file.name} (${totalFiles} file)`;
+
+                // Tampilkan tree di chat sebagai preview
+                const promptEl = document.getElementById('prompt');
+                if (!promptEl.value.trim()) {
+                    promptEl.value = 'Analisis struktur project ini dan berikan gambaran umum serta saran arsitektur kodenya.';
+                    handleTextareaInput(promptEl);
+                }
+            } catch(err) {
+                console.error('ZIP Error:', err);
+                alert('Gagal membaca file ZIP: ' + err.message);
+                document.getElementById('image-preview-container').classList.add('hidden');
+            }
+        }
+
+        function buildFileTree(paths) {
+            const root = {};
+            paths.forEach(p => {
+                const parts = p.split('/');
+                let node = root;
+                parts.forEach((part, i) => {
+                    if (!part) return;
+                    if (i === parts.length - 1 && !p.endsWith('/')) {
+                        node[part] = null; // File
+                    } else {
+                        if (!node[part]) node[part] = {};
+                        node = node[part];
+                    }
+                });
+            });
+            return root;
+        }
+
+        function renderFileTreeHtml(node, depth) {
+            depth = depth || 0;
+            const codeExts = ['js','ts','jsx','tsx','html','css','py','java','php','go','rs','cpp','c','cs'];
+            let html = '<ul>';
+            const entries = Object.entries(node || {}).sort(([a, av], [b, bv]) => {
+                const aIsDir = av !== null; const bIsDir = bv !== null;
+                if (aIsDir !== bIsDir) return aIsDir ? -1 : 1;
+                return a.localeCompare(b);
+            });
+            for (const [name, children] of entries) {
+                if (children !== null) {
+                    html += `<li><span class="tree-folder"><span class="tree-icon">📁</span>${name}</span>${renderFileTreeHtml(children, depth + 1)}</li>`;
+                } else {
+                    const ext = name.split('.').pop().toLowerCase();
+                    const isCode = codeExts.includes(ext);
+                    const icon = isCode ? '📄' : '🗒️';
+                    html += `<li><span class="tree-file${isCode ? ' code-file' : ''}"><span class="tree-icon">${icon}</span>${name}</span></li>`;
+                }
+            }
+            html += '</ul>';
+            return html;
         }
 
         // PROSES SELEKSI BERKAS (GAMBAR ATAU MULTI-DOKUMEN: PDF, WORD, EXCEL, TEKS)
@@ -5138,7 +5599,7 @@ div.innerHTML = `
                 if (finalCode.includes('<head>')) {
                     finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
                 } else if (!finalCode.includes('<html')) {
-                    finalCode = `<!DOCTYPE html><html><head><script src="https://cdn.tailwindcss.com"></` + `script></head><body class="p-4 bg-white">${finalCode}</body></html>`;
+                    finalCode = '<!DOCTYPE html><html><head><scr' + 'ipt src="https://cdn.tailwindcss.com"></scr' + 'ipt></head><body class="p-4 bg-white">' + finalCode + '</body></html>';
                 }
             }
 
@@ -5158,13 +5619,101 @@ div.innerHTML = `
         }
 
         let splitCodeMirror = null;
-        function openSplitEditor(codeRaw) {
+
+        // ===== FITUR 3: QUICK ACTION TOOLTIPS =====
+        function initCodeTooltip() {
+            if (document.getElementById('code-action-tooltip')) return;
+            const tooltip = document.createElement('div');
+            tooltip.id = 'code-action-tooltip';
+            tooltip.innerHTML = `
+                <button class="tip-explain" onclick="sendTooltipAction('explain')" title="Jelaskan kode ini ke AI">
+                    <i class='bx bx-search-alt-2 text-sm'></i> Jelaskan
+                </button>
+                <div class="tip-divider"></div>
+                <button class="tip-bug" onclick="sendTooltipAction('bug')" title="Temukan bug pada kode ini">
+                    <i class='bx bx-bug text-sm'></i> Cari Bug
+                </button>
+                <div class="tip-divider"></div>
+                <button class="tip-refactor" onclick="sendTooltipAction('refactor')" title="Refactor kode ini">
+                    <i class='bx bx-code-block text-sm'></i> Refactor
+                </button>
+            `;
+            tooltip.style.display = 'none';
+            document.body.appendChild(tooltip);
+        }
+
+        function sendTooltipAction(action) {
+            if (!splitCodeMirror) return;
+            const selectedCode = splitCodeMirror.getSelection();
+            if (!selectedCode.trim()) return;
+            const actionMap = {
+                explain: `Jelaskan kode berikut secara detail, langkah demi langkah:\n\`\`\`\n${selectedCode}\n\`\`\``,
+                bug: `Cari dan identifikasi bug, error, atau potensi masalah pada kode berikut. Berikan penjelasan dan solusinya:\n\`\`\`\n${selectedCode}\n\`\`\``,
+                refactor: `Refactor kode berikut agar lebih bersih, efisien, dan mengikuti best practice. Jelaskan perubahan yang dilakukan:\n\`\`\`\n${selectedCode}\n\`\`\``
+            };
+            const promptEl = document.getElementById('prompt');
+            promptEl.value = actionMap[action];
+            handleTextareaInput(promptEl);
+            document.getElementById('code-action-tooltip').style.display = 'none';
+            promptEl.focus();
+        }
+
+        // ===== FITUR 4: EDITOR TAB SWITCHER =====
+        function switchEditorTab(tab) {
+            const tabs = ['editor', 'preview', 'console'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('etab-' + t);
+                if (btn) btn.classList.toggle('active', t === tab);
+            });
+            document.getElementById('editor-code-panel').style.display = tab === 'editor' ? 'block' : 'none';
+            document.getElementById('editor-preview-panel').style.display = tab === 'preview' ? 'block' : 'none';
+            document.getElementById('editor-console-panel').style.display = tab === 'console' ? 'flex' : 'none';
+            if (tab === 'editor' && splitCodeMirror) {
+                setTimeout(() => splitCodeMirror.refresh(), 50);
+            }
+        }
+
+        function clearConsole() {
+            const list = document.getElementById('console-output-list');
+            list.innerHTML = '<p class="text-slate-600 text-[11px] p-4 text-center">Console cleared.</p>';
+            const badge = document.getElementById('console-error-badge');
+            if (badge) badge.classList.add('hidden');
+        }
+
+        function appendConsoleEntry(type, args) {
+            const list = document.getElementById('console-output-list');
+            const p = document.querySelector('#console-output-list > p');
+            if (p && p.textContent.includes('tampil di sini')) p.remove();
+            const entry = document.createElement('div');
+            entry.className = 'console-entry ' + type;
+            const badge = document.createElement('span');
+            badge.className = 'console-badge';
+            badge.textContent = type.toUpperCase();
+            const msg = document.createElement('span');
+            msg.textContent = args.map(a => {
+                try { return typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a); } catch(e) { return String(a); }
+            }).join(' ');
+            entry.appendChild(badge);
+            entry.appendChild(msg);
+            list.appendChild(entry);
+            list.scrollTop = list.scrollHeight;
+            if (type === 'error') {
+                const badge2 = document.getElementById('console-error-badge');
+                if (badge2) badge2.classList.remove('hidden');
+            }
+        }
+
+        function openSplitEditor(codeRaw, langHint) {
             let finalCode = codeRaw;
-            if (finalCode && !finalCode.includes('tailwindcss.com') && !finalCode.includes('cdn.tailwindcss.com')) {
-                if (finalCode.includes('<head>')) {
-                    finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
-                } else if (!finalCode.includes('<html')) {
-                    finalCode = `<!DOCTYPE html><html><head><script src="https://cdn.tailwindcss.com"></` + `script></head><body class="p-4 bg-white">${finalCode}</body></html>`;
+            const lang = (langHint || '').toLowerCase();
+
+            if (lang === 'html' || lang === 'htm' || lang === '' || (!lang && finalCode && finalCode.includes('<'))) {
+                if (finalCode && !finalCode.includes('tailwindcss.com') && !finalCode.includes('cdn.tailwindcss.com')) {
+                    if (finalCode.includes('<head>')) {
+                        finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
+                    } else if (!finalCode.includes('<html')) {
+                        finalCode = '<!DOCTYPE html><html><head><scr' + 'ipt src="https://cdn.tailwindcss.com"></scr' + 'ipt></head><body class="p-4 bg-white">' + finalCode + '</body></html>';
+                    }
                 }
             }
 
@@ -5172,23 +5721,59 @@ div.innerHTML = `
             editorArea.classList.remove('w-0');
             editorArea.classList.add('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
 
+            // Tentukan mode CodeMirror berdasarkan bahasa
+            const modeMap = { html: 'htmlmixed', htm: 'htmlmixed', css: 'css', js: 'javascript', javascript: 'javascript', ts: 'javascript', typescript: 'javascript', python: 'python', py: 'python', java: 'clike', c: 'clike', cpp: 'clike', 'c++': 'clike', cs: 'clike', php: 'php', md: 'markdown', markdown: 'markdown' };
+            const cmMode = modeMap[lang] || 'htmlmixed';
+
             if (!splitCodeMirror) {
                 splitCodeMirror = CodeMirror.fromTextArea(document.getElementById('split-code-textarea'), {
-                    mode: "htmlmixed",
+                    mode: cmMode,
                     theme: "material-darker",
                     lineNumbers: true,
                     autoCloseTags: true,
-                    autoCloseBrackets: true
+                    autoCloseBrackets: true,
+                    lineWrapping: false,
+                    tabSize: 2,
+                    indentWithTabs: false,
                 });
                 splitCodeMirror.setSize("100%", "100%");
 
+                // Live reload debounce
                 let debounceTimer;
                 splitCodeMirror.on('change', () => {
                     clearTimeout(debounceTimer);
-                    debounceTimer = setTimeout(runSplitEditorPreview, 1000);
+                    debounceTimer = setTimeout(runSplitEditorPreview, 1200);
                 });
+
+                // FITUR 3: Tooltip on selection
+                initCodeTooltip();
+                splitCodeMirror.on('cursorActivity', () => {
+                    const sel = splitCodeMirror.getSelection();
+                    const tip = document.getElementById('code-action-tooltip');
+                    if (!tip) return;
+                    if (sel && sel.trim().length > 5) {
+                        const coords = splitCodeMirror.cursorCoords(false, 'window');
+                        tip.style.display = 'flex';
+                        tip.style.left = Math.min(coords.left, window.innerWidth - 260) + 'px';
+                        tip.style.top = (coords.top - 44) + 'px';
+                    } else {
+                        tip.style.display = 'none';
+                    }
+                });
+            } else {
+                splitCodeMirror.setOption('mode', cmMode);
             }
+
+            // Update lang badge
+            const langBadge = document.getElementById('editor-lang-badge');
+            if (langBadge && lang) {
+                langBadge.textContent = lang;
+                langBadge.classList.remove('hidden');
+            }
+
             splitCodeMirror.setValue(finalCode || '');
+            switchEditorTab('editor');
+            clearConsole();
             setTimeout(() => splitCodeMirror.refresh(), 300);
             runSplitEditorPreview();
         }
@@ -5197,13 +5782,48 @@ div.innerHTML = `
             const editorArea = document.getElementById('editor-area');
             editorArea.classList.remove('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
             editorArea.classList.add('w-0');
+            const tip = document.getElementById('code-action-tooltip');
+            if (tip) tip.style.display = 'none';
         }
 
         function runSplitEditorPreview() {
             if (!splitCodeMirror) return;
-            const code = splitCodeMirror.getValue();
+            let code = splitCodeMirror.getValue();
+            // Inject console interceptor
+            const consoleScript = '<scr' + 'ipt>\n' +
+'(function(){\n' +
+'    var _orig = { log: console.log, error: console.error, warn: console.warn, info: console.info };\n' +
+'    ["log","error","warn","info"].forEach(function(t){\n' +
+'        console[t] = function() {\n' +
+'            var args = Array.prototype.slice.call(arguments);\n' +
+'            window.parent.postMessage({ type: "console", level: t, args: args.map(function(a){ try{ return typeof a === "object" ? JSON.stringify(a, null, 2) : String(a); }catch(e){ return String(a); } }) }, "*");\n' +
+'            _orig[t].apply(console, arguments);\n' +
+'        };\n' +
+'    });\n' +
+'    window.addEventListener("error", function(e){\n' +
+'        window.parent.postMessage({ type: "console", level: "error", args: ["[Uncaught] " + e.message + " (" + e.filename + ":" + e.lineno + ")"] }, "*");\n' +
+'    });\n' +
+'})();\n' +
+'</scr' + 'ipt>';
+
+            if (code.includes('</head>')) {
+                code = code.replace('</head>', consoleScript + '</head>');
+            } else if (code.includes('<body')) {
+                code = code.replace('<body', consoleScript + '<body');
+            } else {
+                code = consoleScript + code;
+            }
+
             const iframe = document.getElementById('split-preview-iframe');
             iframe.srcdoc = code;
+
+            // Tangkap pesan dari iframe
+            window.__consoleListener = window.__consoleListener || window.addEventListener('message', function(e) {
+                if (e.data && e.data.type === 'console') {
+                    appendConsoleEntry(e.data.level, e.data.args);
+                }
+            });
+            switchEditorTab('preview');
         }
 
         // ===== FITUR 3: CHROME TRANSLATION API =====
@@ -5373,6 +5993,416 @@ div.innerHTML = `
 
             if (fileObj) removeSelectedFile();
         }
+
+        // ===== FITUR 5: SNIPPET LIBRARY =====
+        function saveSnippet(code, lang, btn) {
+            const snippets = JSON.parse(localStorage.getItem('nano_snippets') || '[]');
+            const name = prompt('Nama snippet (opsional):', lang + '_' + Date.now().toString(36)) || (lang + '_snippet');
+            if (!name) return;
+            const snippet = {
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+                name: name,
+                lang: lang || 'code',
+                code: code,
+                date: new Date().toLocaleDateString('id-ID')
+            };
+            snippets.unshift(snippet);
+            localStorage.setItem('nano_snippets', JSON.stringify(snippets));
+            updateSnippetBadge();
+            // Visual feedback
+            if (btn) {
+                const origHTML = btn.innerHTML;
+                btn.innerHTML = `<i class='bx bx-check text-sm'></i> Tersimpan!`;
+                btn.classList.remove('text-amber-500/70');
+                btn.classList.add('text-emerald-400');
+                setTimeout(() => { btn.innerHTML = origHTML; btn.classList.remove('text-emerald-400'); btn.classList.add('text-amber-500/70'); }, 1800);
+            }
+        }
+
+        function loadSnippets() {
+            return JSON.parse(localStorage.getItem('nano_snippets') || '[]');
+        }
+
+        function deleteSnippet(id) {
+            if (!confirm('Hapus snippet ini?')) return;
+            const snippets = loadSnippets().filter(s => s.id !== id);
+            localStorage.setItem('nano_snippets', JSON.stringify(snippets));
+            updateSnippetBadge();
+            renderSnippetLibrary();
+        }
+
+        function updateSnippetBadge() {
+            const snippets = loadSnippets();
+            const badge = document.getElementById('snippet-count-badge');
+            if (badge) badge.textContent = snippets.length;
+        }
+
+        function renderSnippetLibrary() {
+            const container = document.getElementById('snippet-library-list');
+            if (!container) return;
+            const query = (document.getElementById('snippet-search')?.value || '').toLowerCase();
+            let snippets = loadSnippets();
+            if (query) snippets = snippets.filter(s => s.name.toLowerCase().includes(query) || s.lang.toLowerCase().includes(query) || s.code.toLowerCase().includes(query));
+
+            if (!snippets.length) {
+                container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-4">' + (query ? 'Tidak ditemukan.' : 'Belum ada snippet tersimpan.') + '</p>';
+                return;
+            }
+            container.innerHTML = snippets.map(s => `
+                <div class="snippet-card">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-semibold text-slate-200 truncate flex-1 mr-2">${escapeHtml(s.name)}</span>
+                        <span class="snippet-lang-badge">${escapeHtml(s.lang)}</span>
+                    </div>
+                    <pre class="text-[10px] text-slate-400 bg-black/30 rounded-lg p-2 overflow-x-auto max-h-16 font-mono leading-relaxed">${escapeHtml(s.code.substring(0, 200))}${s.code.length > 200 ? '...' : ''}</pre>
+                    <div class="flex items-center gap-1.5 mt-2">
+                        <button onclick="copyToClipboard(${JSON.stringify(s.code)}, this)" class="flex-1 text-[10px] py-1 bg-white/5 hover:bg-gemini-blue/20 border border-white/5 hover:border-gemini-blue/30 rounded-lg text-slate-300 hover:text-gemini-blue transition-all flex items-center justify-center gap-1">
+                            <i class='bx bx-copy text-xs'></i> Salin
+                        </button>
+                        <button onclick="openSplitEditor(${JSON.stringify(s.code)}, '${escapeHtml(s.lang)}')" class="flex-1 text-[10px] py-1 bg-white/5 hover:bg-gemini-purple/20 border border-white/5 hover:border-gemini-purple/30 rounded-lg text-slate-300 hover:text-gemini-purple transition-all flex items-center justify-center gap-1">
+                            <i class='bx bx-code-alt text-xs'></i> Editor
+                        </button>
+                        <button onclick="deleteSnippet('${s.id}')" class="text-[10px] py-1 px-2 bg-white/5 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 rounded-lg text-slate-500 hover:text-red-400 transition-all">
+                            <i class='bx bx-trash text-xs'></i>
+                        </button>
+                    </div>
+                    <div class="text-[9px] text-slate-600 mt-1">${s.date}</div>
+                </div>
+            `).join('');
+        }
+
+        // ===== FITUR BARU: THEME SWITCHER =====
+        function changeEditorTheme() {
+            const select = document.getElementById('editor-theme-select');
+            const theme = select.value;
+            localStorage.setItem('vision_code_theme', theme);
+            
+            // Cek apakah css tema sudah di-load
+            if (!document.getElementById('theme-' + theme) && theme !== 'material-darker') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.id = 'theme-' + theme;
+                link.href = `https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/${theme}.min.css`;
+                document.head.appendChild(link);
+            }
+            
+            if (splitCodeMirror) {
+                splitCodeMirror.setOption('theme', theme);
+            }
+        }
+
+        // ===== FITUR BARU: EXPORT PROJECT =====
+        function exportEditorCode() {
+            if (!splitCodeMirror) return;
+            const code = splitCodeMirror.getValue();
+            if (!code.trim()) {
+                showToast('Editor kosong, tidak ada yang diunduh.', 'error');
+                return;
+            }
+            
+            const badge = document.getElementById('editor-lang-badge').textContent.toLowerCase();
+            let ext = badge || 'html';
+            if (ext === 'htm') ext = 'html';
+            else if (ext === 'javascript') ext = 'js';
+            else if (ext === 'python') ext = 'py';
+            else if (ext === 'markdown') ext = 'md';
+            
+            const blob = new Blob([code], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `vision_code_export_${new Date().getTime()}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Berkas berhasil diunduh.', 'success');
+        }
+
+        // ===== FITUR BARU: KEYBOARD SHORTCUTS =====
+        window.addEventListener('keydown', (e) => {
+            // 1. Ctrl+Enter / Cmd+Enter untuk kirim chat
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const promptEl = document.getElementById('prompt');
+                if (document.activeElement === promptEl && promptEl.value.trim() !== '') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            }
+            // 2. Ctrl+Shift+E untuk toggle editor
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+                e.preventDefault();
+                const editorArea = document.getElementById('editor-area');
+                if (editorArea.classList.contains('w-0')) {
+                    if (splitCodeMirror && splitCodeMirror.getValue().trim()) {
+                        editorArea.classList.remove('w-0');
+                        editorArea.classList.add('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
+                        setTimeout(() => splitCodeMirror.refresh(), 300);
+                    }
+                } else {
+                    closeSplitEditor();
+                }
+            }
+            // 3. Escape untuk tutup modal/editor
+            if (e.key === 'Escape') {
+                closeAISettingsModal();
+                closePreviewModal();
+            }
+        });
+
+        // ===== KNOWLEDGE BASE (RAG) =====
+        let featureExtractor = null;
+
+        async function initFeatureExtractor() {
+            if (featureExtractor) return featureExtractor;
+            if (!window.transformersPipeline) {
+                console.warn("Transformers.js belum dimuat.");
+                return null;
+            }
+            try {
+                document.getElementById('kb-progress-text').innerText = "Memuat model AI (Xenova/all-MiniLM-L6-v2)...";
+                document.getElementById('kb-progress-container').classList.remove('hidden');
+                
+                featureExtractor = await window.transformersPipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
+                    progress_callback: (x) => {
+                        if (x.status === 'progress') {
+                            const pct = Math.round(x.progress);
+                            document.getElementById('kb-progress-percentage').innerText = pct + "%";
+                            document.getElementById('kb-progress-bar').style.width = pct + "%";
+                        }
+                    }
+                });
+                document.getElementById('kb-progress-container').classList.add('hidden');
+                return featureExtractor;
+            } catch (err) {
+                console.error("Gagal memuat model embedding:", err);
+                document.getElementById('kb-progress-container').classList.add('hidden');
+                return null;
+            }
+        }
+
+        async function extractEmbedding(text) {
+            const extractor = await initFeatureExtractor();
+            if (!extractor) return null;
+            const output = await extractor(text, { pooling: 'mean', normalize: true });
+            return Array.from(output.data);
+        }
+
+        function cosineSimilarity(vecA, vecB) {
+            let dotProduct = 0;
+            let normA = 0;
+            let normB = 0;
+            for (let i = 0; i < vecA.length; i++) {
+                dotProduct += vecA[i] * vecB[i];
+                normA += vecA[i] * vecA[i];
+                normB += vecB[i] * vecB[i];
+            }
+            return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
+        }
+
+        async function searchKnowledgeBase(query, topK = 3) {
+            if (!db) return [];
+            
+            const fileCount = await new Promise(res => {
+                db.transaction('kb_files').objectStore('kb_files').count().onsuccess = e => res(e.target.result);
+            });
+            if (fileCount === 0) return [];
+
+            const queryEmbedding = await extractEmbedding(query);
+            if (!queryEmbedding) return [];
+
+            return new Promise((resolve) => {
+                const tx = db.transaction(['kb_chunks', 'kb_files'], 'readonly');
+                const storeChunks = tx.objectStore('kb_chunks');
+                const storeFiles = tx.objectStore('kb_files');
+                
+                let fileMap = {};
+                storeFiles.getAll().onsuccess = (ev) => {
+                    ev.target.result.forEach(f => fileMap[f.id] = f.name);
+                    
+                    storeChunks.getAll().onsuccess = (e) => {
+                        const chunks = e.target.result;
+                        let scoredChunks = chunks.map(chunk => {
+                            return {
+                                text: chunk.text,
+                                fileName: fileMap[chunk.fileId] || "Dokumen KB",
+                                score: cosineSimilarity(queryEmbedding, chunk.embedding)
+                            };
+                        });
+                        
+                        scoredChunks.sort((a, b) => b.score - a.score);
+                        scoredChunks = scoredChunks.filter(c => c.score > 0.25); // Threshold RAG
+                        
+                        resolve(scoredChunks.slice(0, topK));
+                    };
+                };
+            });
+        }
+
+        function chunkText(text, chunkSize = 1000, overlap = 200) {
+            const paragraphs = text.split(/\n\s*\n/);
+            const chunks = [];
+            let currentChunk = "";
+            for (const para of paragraphs) {
+                if (currentChunk.length + para.length > chunkSize && currentChunk.length > 0) {
+                    chunks.push(currentChunk.trim());
+                    const words = currentChunk.split(' ');
+                    const overlapWords = words.slice(-Math.floor(overlap / 5)).join(' ');
+                    currentChunk = overlapWords + "\n\n" + para;
+                } else {
+                    currentChunk += (currentChunk ? "\n\n" : "") + para;
+                }
+            }
+            if (currentChunk.trim().length > 0) chunks.push(currentChunk.trim());
+            return chunks;
+        }
+
+        async function handleKBFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            event.target.value = ''; // Reset
+            
+            const fileId = 'kb_' + Date.now();
+            const fileName = file.name;
+            
+            document.getElementById('kb-progress-text').innerText = "Membaca & mengekstrak teks...";
+            document.getElementById('kb-progress-percentage').innerText = "0%";
+            document.getElementById('kb-progress-bar').style.width = "0%";
+            document.getElementById('kb-progress-container').classList.remove('hidden');
+
+            try {
+                let text = '';
+                // Asumsikan pdfjsLib dan mammoth sudah diload di vision_code.html
+                if (file.name.endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        text += content.items.map(item => item.str).join(' ') + '\n';
+                        document.getElementById('kb-progress-percentage').innerText = Math.round((i/pdf.numPages)*30) + "%";
+                        document.getElementById('kb-progress-bar').style.width = Math.round((i/pdf.numPages)*30) + "%";
+                    }
+                } else if (file.name.endsWith('.docx') && typeof mammoth !== 'undefined') {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                    text = result.value;
+                } else {
+                    text = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = e => resolve(e.target.result);
+                        reader.readAsText(file);
+                    });
+                }
+
+                text = text.replace(/\s+/g, ' ').trim();
+                if (!text) throw new Error("Teks kosong atau gagal diekstrak");
+
+                document.getElementById('kb-progress-text').innerText = "Membuat vector embeddings...";
+                
+                const chunks = chunkText(text, 1000, 200);
+                let savedChunks = 0;
+                
+                const txFile = db.transaction('kb_files', 'readwrite');
+                txFile.objectStore('kb_files').add({ id: fileId, name: fileName, size: file.size, timestamp: Date.now() });
+
+                for (let i = 0; i < chunks.length; i++) {
+                    const chunkTextData = chunks[i];
+                    await new Promise(r => setTimeout(r, 15));
+                    
+                    const embedding = await extractEmbedding(chunkTextData);
+                    
+                    if (embedding) {
+                        const txChunk = db.transaction('kb_chunks', 'readwrite');
+                        txChunk.objectStore('kb_chunks').add({
+                            id: fileId + '_' + i,
+                            fileId: fileId,
+                            text: chunkTextData,
+                            embedding: embedding
+                        });
+                    }
+                    
+                    savedChunks++;
+                    const pct = 30 + Math.round((savedChunks / chunks.length) * 70);
+                    document.getElementById('kb-progress-percentage').innerText = pct + "%";
+                    document.getElementById('kb-progress-bar').style.width = pct + "%";
+                }
+                
+                renderKBList();
+                
+            } catch (err) {
+                console.error(err);
+                alert("Gagal memproses dokumen KB: " + err.message);
+            } finally {
+                document.getElementById('kb-progress-container').classList.add('hidden');
+            }
+        }
+
+        function renderKBList() {
+            if (!db) return;
+            const tx = db.transaction('kb_files', 'readonly');
+            const store = tx.objectStore('kb_files');
+            const req = store.getAll();
+            req.onsuccess = (e) => {
+                const files = e.target.result;
+                const container = document.getElementById('kb-files-list');
+                if (files.length === 0) {
+                    container.innerHTML = '<div class="text-[10px] text-slate-500 text-center italic py-2">KB masih kosong</div>';
+                    return;
+                }
+                let html = '';
+                files.forEach(f => {
+                    html += `
+                    <div class="flex items-center justify-between p-2 bg-black/20 rounded-lg border border-white/5">
+                        <div class="flex items-center gap-2 overflow-hidden">
+                            <i class='bx bx-file text-slate-400'></i>
+                            <span class="text-[10px] text-slate-300 truncate" title="${f.name}">${f.name}</span>
+                        </div>
+                        <button onclick="deleteKBFile('${f.id}')" class="text-slate-500 hover:text-red-400 p-1 rounded transition-colors"><i class='bx bx-trash'></i></button>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            };
+        }
+
+        function deleteKBFile(fileId) {
+            if (!confirm("Hapus dokumen ini dari Knowledge Base?")) return;
+            const tx = db.transaction(['kb_files', 'kb_chunks'], 'readwrite');
+            tx.objectStore('kb_files').delete(fileId);
+            
+            // Delete associated chunks
+            const chunkStore = tx.objectStore('kb_chunks');
+            chunkStore.openCursor().onsuccess = (e) => {
+                const cursor = e.target.result;
+                if (cursor) {
+                    if (cursor.value.fileId === fileId) {
+                        cursor.delete();
+                    }
+                    cursor.continue();
+                }
+            };
+            
+            tx.oncomplete = () => renderKBList();
+        }
+
+        // Init saat halaman load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSnippetBadge();
+            // Jeda sedikit untuk menunggu IndexedDB siap
+            setTimeout(() => {
+                if(db) renderKBList();
+            }, 500);
+            // Load theme dari localStorage jika ada
+            const savedTheme = localStorage.getItem('vision_code_theme');
+            if (savedTheme) {
+                const select = document.getElementById('editor-theme-select');
+                if (select) {
+                    select.value = savedTheme;
+                    changeEditorTheme();
+                }
+            }
+        });
+
     </script>
     <!-- Id Tag Unik untuk pergantian dinamis tema highlight.js -->
     <link id="hljs-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
