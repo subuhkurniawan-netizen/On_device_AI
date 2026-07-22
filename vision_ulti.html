@@ -32,16 +32,18 @@ body.hacker-theme .bg-gradient-to-tr { background: #00aa00 !important; }
 
 <script src="nano_asset/assets/js/mammoth.browser.min.js"></script>
 <script src="nano_asset/assets/js/xlsx.full.min.js"></script>
-<script src="nano_asset/assets/js/jszip.min.js"></script>
+    <script src="nano_asset/assets/js/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link id="hljs-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="nano_asset/assets/js/FileSaver.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="nano_asset/assets/js/mermaid.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.16.1/dist/index.min.js"></script>
+        <script src="nano_asset/assets/js/markmap-autoloader.min.js"></script>
     <!-- Flowchart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/raphael@2.3.0/raphael.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flowchart.js@1.17.1/release/flowchart.min.js"></script>
+    <script src="nano_asset/assets/js/raphael.min.js"></script>
+    <script src="nano_asset/assets/js/flowchart.min.js"></script>
     <!-- Tambahan Fitur Baru -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
@@ -49,23 +51,6 @@ body.hacker-theme .bg-gradient-to-tr { background: #00aa00 !important; }
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/php/php.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/markdown/markdown.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/java.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/php.min.js"></script>
-
-    <!-- Transformers.js untuk Local Embedding RAG -->
-    <script type="module">
-        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
-        env.allowLocalModels = false;
-        window.transformersPipeline = pipeline;
-        console.log("Transformers.js loaded untuk Knowledge Base");
-    </script>
 <script>
     if (typeof mermaid !== 'undefined') {
         mermaid.initialize({ startOnLoad: false, theme: 'dark' });
@@ -625,112 +610,6 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
 .animate-fade-in-up {
     animation: fadeInUp 0.4s ease-out forwards;
 }
-
-/* ===== FITUR 3: QUICK ACTION TOOLTIP ===== */
-#code-action-tooltip {
-    position: fixed;
-    z-index: 9999;
-    display: none;
-    background: #1e1f20;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 10px;
-    padding: 4px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(66,133,244,0.15);
-    backdrop-filter: blur(12px);
-    gap: 4px;
-    animation: fadeInUp 0.15s ease-out;
-}
-#code-action-tooltip button {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #94a3b8;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
-}
-#code-action-tooltip button:hover { background: rgba(255,255,255,0.08); color: #fff; }
-#code-action-tooltip .tip-explain:hover { color: #4285f4; }
-#code-action-tooltip .tip-bug:hover { color: #f59e0b; }
-#code-action-tooltip .tip-refactor:hover { color: #10b981; }
-#code-action-tooltip .tip-divider { width: 1px; background: rgba(255,255,255,0.08); margin: 2px 0; align-self: stretch; }
-
-/* ===== FITUR 4: EDITOR TAB + CONSOLE ===== */
-.editor-tab-btn {
-    padding: 5px 12px;
-    font-size: 11px;
-    font-weight: 600;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    color: #64748b;
-    background: transparent;
-    transition: all 0.2s;
-}
-.editor-tab-btn.active {
-    background: rgba(66,133,244,0.15);
-    color: #4285f4;
-}
-.editor-tab-btn:hover:not(.active) { color: #94a3b8; background: rgba(255,255,255,0.05); }
-#editor-console-panel {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    background: #0a0a0a;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    overflow-y: auto;
-}
-#console-output-list { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
-.console-entry { padding: 4px 8px; border-radius: 5px; display: flex; gap: 8px; align-items: flex-start; }
-.console-entry.log { color: #94a3b8; }
-.console-entry.error { color: #f87171; background: rgba(248,113,113,0.08); }
-.console-entry.warn { color: #fbbf24; background: rgba(251,191,36,0.08); }
-.console-entry.info { color: #60a5fa; }
-.console-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
-.console-entry.log .console-badge { background: rgba(148,163,184,0.12); color: #64748b; }
-.console-entry.error .console-badge { background: rgba(248,113,113,0.2); color: #f87171; }
-.console-entry.warn .console-badge { background: rgba(251,191,36,0.2); color: #fbbf24; }
-.console-entry.info .console-badge { background: rgba(96,165,250,0.2); color: #60a5fa; }
-#console-clear-btn { padding: 4px 10px; font-size: 10px; color: #64748b; background: none; border: none; cursor: pointer; }
-#console-clear-btn:hover { color: #f87171; }
-
-/* ===== FITUR 5: SNIPPET LIBRARY ===== */
-.snippet-card {
-    background: rgba(0,0,0,0.2);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 10px;
-    transition: border-color 0.2s;
-}
-.snippet-card:hover { border-color: rgba(66,133,244,0.3); }
-.snippet-lang-badge {
-    font-size: 9px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: rgba(66,133,244,0.15);
-    color: #4285f4;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-family: 'JetBrains Mono', monospace;
-}
-
-/* ===== FITUR 6: FILE TREE ===== */
-.file-tree { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
-.file-tree ul { list-style: none; padding-left: 16px; margin: 0; }
-.file-tree > ul { padding-left: 0; }
-.file-tree li { padding: 2px 0; }
-.file-tree .tree-folder { color: #fbbf24; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-.file-tree .tree-file { color: #94a3b8; display: flex; align-items: center; gap: 5px; }
-.file-tree .tree-file.code-file { color: #60a5fa; }
-.file-tree .tree-icon { font-size: 12px; }
     </style>
 </head>
 <body class="bg-gemini-bg text-slate-100 font-sans min-h-screen flex overflow-hidden">
@@ -803,10 +682,6 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                             <option value="teacher_pro">Guru Profesional & Praktisi Kelas</option>
                             <option value="edu_consultant">Konsultan Pendidikan & Analis Mutu</option>
                             <option value="developer">Web Developer</option>
-                            <option value="senior_fullstack">Senior Fullstack Developer</option>
-                            <option value="html_codegen">⚡ HTML Code Generator</option>
-                            <option value="pure_html">🧱 Pure HTML/CSS (No Framework)</option>
-                            <option value="ui_designer">🎨 UI Designer (Tailwind + Animasi)</option>
                             <option value="translator">Penerjemah Profesional</option>
                             <option value="edutech_expert">Pakar EduTech & Sistem Sekolah</option>
                             <option value="data_analyst">Analis Data & Database Administrator</option>
@@ -886,47 +761,34 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                     </div>
                 </div>
             </details>
-
             <!-- Accordion Knowledge Base -->
-            <details class="group card-bg bg-white/5 rounded-2xl border-2 cursor-pointer transition-all mb-4" id="kb-accordion-details">
+            <details id="kb-accordion" class="group card-bg bg-white/5 rounded-2xl border-2 cursor-pointer transition-all mb-4">
                 <summary class="flex items-center justify-between p-4 list-none text-xs font-semibold text-slate-300 select-none">
-                    <span class="flex items-center gap-1.5"><i class='bx bx-data text-sm text-emerald-400'></i> Knowledge Base (RAG)</span>
-                    <i class='bx bx-chevron-down text-slate-500 group-open:rotate-180 transition-all'></i>
-                </summary>
-                <div id="kb-accordion" class="p-3.5 pt-0 bg-black/10">
-                    <div class="mb-3">
-                        <label class="w-full flex items-center justify-center gap-2 p-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-lg cursor-pointer transition-all text-xs font-semibold">
-                            <i class='bx bx-upload'></i> Unggah File (PDF/Word/TXT)
-                            <input type="file" id="kb-file-input" class="hidden" accept=".txt,.md,.js,.py,.html,.css,.json,.pdf,.docx" onchange="handleKBFileUpload(event)">
-                        </label>
-                    </div>
-                    <div id="kb-progress-container" class="hidden mb-3">
-                        <div class="flex justify-between text-[9px] text-slate-400 mb-1">
-                            <span id="kb-progress-text">Memuat AI Model...</span>
-                            <span id="kb-progress-percentage">0%</span>
-                        </div>
-                        <div class="w-full bg-white/5 rounded-full h-1.5">
-                            <div id="kb-progress-bar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <div id="kb-files-list" class="flex flex-col gap-1.5 max-h-[150px] overflow-y-auto custom-scrollbar">
-                        <div class="text-[10px] text-slate-500 text-center italic py-2">Memuat KB...</div>
-                    </div>
-                </div>
-            </details>
-            
-            <!-- Accordion Snippet Library -->
-            <details class="group card-bg bg-white/5 rounded-2xl border-2 cursor-pointer transition-all" id="snippet-accordion">
-                <summary class="flex items-center justify-between p-4 list-none text-xs font-semibold text-slate-300 select-none" onclick="renderSnippetLibrary()">
-                    <span class="flex items-center gap-1.5"><i class='bx bx-bookmark text-sm text-amber-400'></i> Snippet Library <span id="snippet-count-badge" class="ml-1 text-[9px] bg-amber-400/20 text-amber-400 px-1.5 py-0.5 rounded-full font-bold">0</span></span>
+                    <span class="flex items-center gap-1.5"><i class='bx bx-data text-sm text-emerald-400'></i> Knowledge Base</span>
                     <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
-                <div class="px-3 pb-3 space-y-2 border-t border-white/5 pt-3 cursor-default">
-                    <div class="relative">
-                        <input type="text" id="snippet-search" oninput="renderSnippetLibrary()" placeholder="Cari snippet..." class="w-full bg-black/20 border border-white/5 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-400/50 transition-all">
+                <div class="px-4 pb-4 space-y-3 border-t border-white/5 pt-4 cursor-default">
+                    <!-- Tombol Unggah -->
+                    <button onclick="document.getElementById('kb-file-input').click()" class="w-full py-2.5 px-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-xl text-[10px] font-bold text-emerald-400 transition-all flex items-center justify-center gap-2">
+                        <i class='bx bx-cloud-upload text-sm'></i> Tambah Dokumen ke KB
+                    </button>
+                    <input type="file" id="kb-file-input" class="hidden" accept=".txt,.md,.pdf,.docx,.doc" onchange="handleKBFileUpload(event)">
+                    
+                    <!-- Progress Indikator -->
+                    <div id="kb-progress-container" class="hidden space-y-1 bg-black/30 p-2 rounded-lg border border-white/5">
+                        <div class="flex justify-between text-[9px] text-slate-400">
+                            <span id="kb-progress-text">Memproses vektor...</span>
+                            <span id="kb-progress-percentage">0%</span>
+                        </div>
+                        <div class="w-full bg-black rounded-full h-1">
+                            <div id="kb-progress-bar" class="bg-emerald-400 h-1 rounded-full" style="width: 0%"></div>
+                        </div>
                     </div>
-                    <div id="snippet-library-list" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
-                        <p class="text-[10px] text-slate-500 text-center py-4">Belum ada snippet tersimpan.</p>
+                    
+                    <!-- Daftar File -->
+                    <div id="kb-files-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scrollbar pt-2">
+                        <!-- List di-render via JS -->
+                        <div class="text-[10px] text-slate-500 text-center italic py-2">KB masih kosong</div>
                     </div>
                 </div>
             </details>
@@ -1019,9 +881,22 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                 <div class="flex items-center gap-2">
                     <span class="text-sm font-semibold accent-text">Asisten Lokal</span>
                     <span class="text-[9px] bg-gemini-blue/10 text-gemini-blue border border-gemini-blue/20 px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">Nano</span>
+                    <span id="context-viewer-badge" class="hidden text-[9px] bg-slate-800 text-slate-300 border border-white/10 px-2 py-0.5 rounded-full font-mono tracking-widest ml-2" title="Kapasitas Memori Konteks">Memori: 0/16</span>
                 </div>
             </div>
             <div class="flex items-center gap-2">
+                <button onclick="showPinnedMessages()"
+        class="text-xs font-semibold px-3 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-xl transition-all text-purple-400 flex items-center gap-1.5"
+        title="Lihat Pesan Disematkan">
+    <i class='bx bx-pin'></i>
+    <span class="hidden sm:inline">Disematkan</span>
+</button>
+                <button onclick="exportChatToPDF()"
+        class="text-xs font-semibold px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-xl transition-all text-emerald-400 flex items-center gap-1.5"
+        title="Simpan Percakapan ke PDF">
+    <i class='bx bx-download'></i>
+    <span class="hidden sm:inline">Export</span>
+</button>
                 <!-- Tombol Sesi Baru Header (Pintasan Cepat) -->
                 <button onclick="resetChat()"
         class="text-xs font-semibold px-3 py-1.5 bg-gemini-blue/10 hover:bg-gemini-blue/20 border border-gemini-blue/20 rounded-xl transition-all text-gemini-blue flex items-center gap-1.5"
@@ -1046,64 +921,28 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
         <div id="messages" class="flex-1 overflow-y-auto px-4 pt-6 pb-44 md:px-6 md:pt-8 md:pb-48 space-y-6">
             <!-- Placeholder Awal Modern ala Gemini -->
             <div id="initial-placeholder" class="max-w-2xl mx-auto text-left py-20 space-y-12">
-                <div class="space-y-3">
-                    <h2 class="text-4xl md:text-5xl font-bold sparkle-text py-1 leading-tight tracking-tight">Code. Preview. Ship.</h2>
-                    <p class="text-base text-slate-400 font-light">Minta AI generate kode HTML, CSS, JS, atau Python &mdash; lalu langsung <span class="text-gemini-blue font-semibold">preview</span>, <span class="text-emerald-400 font-semibold">edit</span>, dan <span class="text-amber-400 font-semibold">simpan</span> ke Snippet Library. Upload file ZIP project untuk dianalisis.</p>
-                    <!-- Quick Persona Chips -->
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        <button onclick="document.getElementById('persona-select').value='html_codegen'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 text-orange-400 rounded-full transition-all flex items-center gap-1.5">
-                            <i class='bx bx-code-alt'></i> HTML Generator
-                        </button>
-                        <button onclick="document.getElementById('persona-select').value='pure_html'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-400 rounded-full transition-all flex items-center gap-1.5">
-                            <i class='bx bx-paint'></i> Pure HTML/CSS
-                        </button>
-                        <button onclick="document.getElementById('persona-select').value='ui_designer'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-400 rounded-full transition-all flex items-center gap-1.5">
-                            <i class='bx bx-palette'></i> UI Designer
-                        </button>
-                        <button onclick="document.getElementById('persona-select').value='developer'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-gemini-blue/10 hover:bg-gemini-blue/20 border border-gemini-blue/20 text-gemini-blue rounded-full transition-all flex items-center gap-1.5">
-                            <i class='bx bx-terminal'></i> Web Developer
-                        </button>
-                        <button onclick="document.getElementById('persona-select').value='game_dev_js'; applySelectedPersona()" class="text-[11px] font-bold px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-full transition-all flex items-center gap-1.5">
-                            <i class='bx bx-joystick'></i> Game Dev
-                        </button>
-                    </div>
+                <div class="space-y-2">
+                    <h2 class="text-4xl md:text-5xl font-bold sparkle-text py-1 leading-tight tracking-tight">Halo, Asisten AI Anda siap.</h2>
+                    <p class="text-lg text-slate-400 font-light">Kirim berkas dokumen (.pdf, .docx, .xls, .xlsx, .txt, .md), tabel, gambar, atau tanya tentang apa saja secara lokal hari ini.</p>
                 </div>
 
                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-    <button onclick="applyQuickPrompt('Buatkan halaman HTML lengkap dengan navbar, hero section, dan footer menggunakan Tailwind CSS. Output hanya kode HTML saja.')"
+    <button onclick="applyQuickPrompt('Tuliskan rumus kuadratik matematika dan jelaskan.')"
             class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
         <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-code-alt text-lg text-gemini-blue mr-1'></i>
-            Halaman HTML lengkap: navbar, hero, footer dengan Tailwind CSS.
+            <i class='bx bx-math text-lg text-gemini-blue mr-1'></i>
+            Rumus Matematika Kuadratik & analisis bentuk persamaannya.
         </span>
-        <span class="text-xs text-gemini-blue font-bold tracking-wider uppercase pt-2">HTML &rarr;</span>
+        <span class="text-xs text-gemini-blue font-bold tracking-wider uppercase pt-2">Matematika &rarr;</span>
     </button>
 
-    <button onclick="applyQuickPrompt('Buatkan komponen card produk dengan HTML & CSS murni: gambar, judul, harga, tombol beli. Tampilkan kode saja.')"
+    <button onclick="applyQuickPrompt('Tulis persamaan reaksi fotosintesis lengkap dengan fasanya.')"
             class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
         <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-purchase-tag text-lg text-gemini-purple mr-1'></i>
-            Card Produk HTML/CSS: gambar, harga, tombol beli.
+            <i class='bx bx-atom text-lg text-gemini-purple mr-1'></i>
+            Persamaan Kimia Fotosintesis lengkap beserta fasa zat.
         </span>
-        <span class="text-xs text-gemini-purple font-bold tracking-wider uppercase pt-2">CSS &rarr;</span>
-    </button>
-
-    <button onclick="applyQuickPrompt('Buatkan form login HTML modern dengan validasi JavaScript: email, password, tombol submit, dan pesan error. Output kode saja.')"
-            class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
-        <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-log-in-circle text-lg text-emerald-400 mr-1'></i>
-            Form Login HTML + validasi JavaScript.
-        </span>
-        <span class="text-xs text-emerald-400 font-bold tracking-wider uppercase pt-2">JS &rarr;</span>
-    </button>
-
-    <button onclick="applyQuickPrompt('Buatkan dashboard admin HTML dengan sidebar, tabel data, dan card statistik menggunakan CSS Grid. Tampilkan kode lengkap.')"
-            class="card-bg text-left p-5 bg-[#1e1f20]/50 hover:bg-[#1e1f20] border-2 hover:border-white/10 rounded-2xl transition-all group flex flex-col justify-between h-36">
-        <span class="text-slate-300 text-sm group-hover:text-white leading-relaxed">
-            <i class='bx bx-layout text-lg text-amber-400 mr-1'></i>
-            Dashboard Admin: sidebar, tabel, card statistik.
-        </span>
-        <span class="text-xs text-amber-400 font-bold tracking-wider uppercase pt-2">Dashboard &rarr;</span>
+        <span class="text-xs text-gemini-purple font-bold tracking-wider uppercase pt-2">Sains &rarr;</span>
     </button>
 </div>
             </div>
@@ -1118,20 +957,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
         <div class="input-panel absolute bottom-0 left-0 right-0 pb-6 md:pb-5 px-4 md:px-6 z-10">
             <div class="max-w-3xl mx-auto space-y-2">
                 <!-- Area pratinjau gambar/dokumen terunggah -->
-                <div id="image-preview-container" class="hidden flex items-center gap-3 p-2.5 bg-gemini-sidebar/80 backdrop-blur-md rounded-2xl border border-white/10 w-fit shadow-xl">
-                    <!-- Preview Gambar -->
-                    <img id="image-preview" src="" alt="preview" class="h-16 w-16 object-cover rounded-xl border border-white/10 hidden">
-                    <!-- Preview Dokumen -->
-                    <div id="doc-preview-icon" class="h-16 w-16 bg-gemini-blue/10 border border-gemini-blue/30 rounded-xl flex items-center justify-center text-gemini-blue hidden">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="text-xs font-semibold text-slate-200 truncate max-w-[200px]" id="image-preview-name">image.png</p>
-                        <button onclick="removeSelectedFile()" class="text-[10px] text-red-400 font-bold hover:underline mt-0.5 block">Hapus</button>
-                    </div>
-                </div>
+                <div id="image-preview-container" class="hidden flex max-w-full overflow-x-auto custom-scrollbar items-center gap-3 p-2.5 bg-gemini-sidebar/80 backdrop-blur-md rounded-2xl border border-white/10 w-fit shadow-xl"></div>
 
                 <!-- ===== INPUT PANEL: CLAUDE MINIMALIS ===== -->
                 <div id="drop-zone" class="bg-[#1c1c1e] border border-white/12 rounded-2xl transition-all duration-200 shadow-2xl shadow-black/50 focus-within:border-white/25 focus-within:shadow-black/70">
@@ -1140,7 +966,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                     <textarea
                         id="prompt"
                         oninput="handleTextareaInput(this)"
-                        placeholder="Minta kode HTML, CSS, JS, Python... atau tanya apa saja"
+                        placeholder="Pesan kepada Nano AI..."
                         rows="1"
                         class="w-full bg-transparent resize-none outline-none rounded-t-[16px] text-sm text-slate-100 placeholder-slate-500 px-4 pt-3.5 pb-2 max-h-48 min-h-[52px] block custom-scrollbar leading-relaxed">
                     </textarea>
@@ -1155,13 +981,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                                 class="p-2 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
                             </button>
-                            <input type="file" id="file-input" accept="image/*, .pdf, .docx, .xls, .xlsx, .txt, .md, .json, .csv, .zip" class="hidden" onchange="handleFileSelect(event)">
-                            <!-- Tombol Upload ZIP Project -->
-                            <button onclick="triggerZipUpload()" title="Upload folder/project sebagai ZIP untuk dianalisis AI"
-                                class="p-2 rounded-lg text-slate-500 hover:text-amber-400 hover:bg-amber-500/10 transition-all">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2L19 8M10 12v4m4-4v4"/></svg>
-                            </button>
-                            <input type="file" id="zip-input" accept=".zip" class="hidden" onchange="handleZipSelect(event)">
+                            <input type="file" id="file-input" accept="image/*, .pdf, .docx, .xls, .xlsx, .txt, .md, .json, .csv" class="hidden" onchange="handleFileSelect(event)">
 
                             <button id="voice-input-btn" onclick="toggleVoiceInput()" title="Input suara"
                                 class="p-2 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all">
@@ -1181,32 +1001,16 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 Perbaiki
                             </button>
-
-                            <div class="w-px h-4 bg-white/8 mx-1 shrink-0"></div>
-
-                            <!-- Quick Code Template Buttons -->
-                            <button onclick="insertCodeTemplate('html')" title="Template HTML boilerplate"
-                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-orange-400/70 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
-                                <i class='bx bx-code text-sm'></i> HTML
-                            </button>
-                            <button onclick="insertCodeTemplate('css')" title="Template CSS component"
-                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/10 transition-all">
-                                <i class='bx bx-paint text-sm'></i> CSS
-                            </button>
-                            <button onclick="insertCodeTemplate('js')" title="Template JavaScript"
-                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-yellow-400/70 hover:text-yellow-400 hover:bg-yellow-500/10 transition-all">
-                                <i class='bx bx-extension text-sm'></i> JS
-                            </button>
-                            <button onclick="insertCodeTemplate('py')" title="Template Python"
-                                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-green-400/70 hover:text-green-400 hover:bg-green-500/10 transition-all">
-                                <i class='bx bxl-python text-sm'></i> PY
-                            </button>
                         </div>
 
                         <!-- Kanan: Counter + Kirim -->
                         <div class="flex items-center gap-2 shrink-0">
                             <span id="char-counter" class="text-[10px] text-slate-600 font-mono tabular-nums"></span>
-                            <button onclick="sendMessage()"
+                            <button id="stop-btn" onclick="abortGeneration()" title="Berhenti Generate"
+                                class="hidden w-8 h-8 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 flex items-center justify-center transition-all duration-150 border border-red-500/30">
+                                <i class='bx bx-stop text-lg'></i>
+                            </button>
+                            <button id="send-btn" onclick="sendMessage()"
                                 class="w-8 h-8 rounded-lg bg-white/8 hover:bg-white text-slate-400 hover:text-slate-900 flex items-center justify-center transition-all duration-150">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"/></svg>
                             </button>
@@ -1221,50 +1025,21 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
 
     <!-- PANEL EDITOR KODE (Split Screen) -->
     <aside id="editor-area" class="w-0 overflow-hidden flex flex-col bg-[#1e1f20] border-l border-white/5 transition-all duration-300 z-30 h-screen">
-        <!-- Header Editor -->
-        <div class="h-auto border-b border-white/5 flex flex-col bg-[#131314] shrink-0">
-            <div class="flex items-center justify-between px-4 py-2.5">
-                <div class="flex items-center gap-2">
-                    <i class='bx bx-code-alt text-gemini-blue text-base'></i>
-                    <span class="text-xs font-semibold text-slate-200">Live Editor</span>
-                    <span id="editor-lang-badge" class="text-[9px] font-bold px-2 py-0.5 bg-gemini-blue/10 text-gemini-blue rounded-full uppercase hidden"></span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                    <select id="editor-theme-select" onchange="changeEditorTheme()" class="bg-black/20 text-[10px] border border-white/10 rounded-lg px-2 py-1.5 text-slate-300 outline-none focus:border-gemini-blue mr-1 cursor-pointer">
-                        <option value="material-darker">Material Darker</option>
-                        <option value="dracula">Dracula</option>
-                        <option value="monokai">Monokai</option>
-                        <option value="abbott">Abbott</option>
-                        <option value="eclipse">Eclipse (Light)</option>
-                    </select>
-                    <button onclick="exportEditorCode()" class="text-xs px-2.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 rounded-lg flex items-center gap-1 transition-all" title="Unduh Kode (HTML/JS/CSS)"><i class='bx bx-download text-sm'></i> Simpan</button>
-                    <button onclick="runSplitEditorPreview()" class="text-xs px-2.5 py-1.5 bg-gemini-blue/20 hover:bg-gemini-blue/30 text-gemini-blue rounded-lg flex items-center gap-1 transition-all"><i class='bx bx-play text-sm'></i> Run</button>
-                    <button onclick="closeSplitEditor()" class="p-1.5 hover:bg-white/10 rounded-lg text-slate-400 hover:text-white transition-all"><i class='bx bx-x text-base'></i></button>
-                </div>
+        <div class="h-16 border-b border-white/5 flex items-center justify-between px-4 bg-white/5 shrink-0">
+            <div class="flex items-center gap-2">
+                <i class='bx bx-code-alt text-gemini-blue text-lg'></i>
+                <span class="text-sm font-semibold text-slate-200">Live Editor</span>
             </div>
-            <!-- Tab Bar -->
-            <div class="flex items-center gap-1 px-3 pb-2">
-                <button class="editor-tab-btn active" id="etab-editor" onclick="switchEditorTab('editor')">Editor</button>
-                <button class="editor-tab-btn" id="etab-preview" onclick="switchEditorTab('preview')">Preview</button>
-                <button class="editor-tab-btn" id="etab-console" onclick="switchEditorTab('console')">
-                    Console <span id="console-error-badge" class="hidden ml-1 text-[9px] bg-red-500/80 text-white px-1.5 py-0.5 rounded-full font-bold">!</span>
-                </button>
-                <div class="ml-auto">
-                    <button id="console-clear-btn" onclick="clearConsole()" title="Clear console">Clear</button>
-                </div>
+            <div class="flex gap-2">
+                <button onclick="runSplitEditorPreview()" class="text-xs px-3 py-1.5 bg-gemini-blue/20 hover:bg-gemini-blue/30 text-gemini-blue rounded-xl flex items-center gap-1 transition-all"><i class='bx bx-play'></i> Run</button>
+                <button onclick="closeSplitEditor()" class="p-1.5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-white transition-all"><i class='bx bx-x text-lg'></i></button>
             </div>
         </div>
-        <!-- Editor Panel -->
-        <div id="editor-code-panel" class="flex-1 relative">
+        <div class="flex-1 relative border-b border-white/5">
             <textarea id="split-code-textarea"></textarea>
         </div>
-        <!-- Preview Panel -->
-        <div id="editor-preview-panel" class="hidden flex-1 bg-white relative">
-            <iframe id="split-preview-iframe" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-modals"></iframe>
-        </div>
-        <!-- Console Panel -->
-        <div id="editor-console-panel">
-            <div id="console-output-list"><p class="text-slate-600 text-[11px] p-4 text-center">Console output akan tampil di sini saat Anda klik Run.</p></div>
+        <div class="h-[40%] bg-white relative">
+            <iframe id="split-preview-iframe" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe>
         </div>
     </aside>
     </div>
@@ -1315,7 +1090,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
 
     <!-- ===== MODAL PENGATURAN MODE AI ===== -->
     <div id="ai-settings-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 backdrop-blur-md">
-        <div class="bg-[#131314] border border-white/10 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden" style="box-shadow: 0 0 60px rgba(66,133,244,0.15), 0 25px 50px rgba(0,0,0,0.5);">
+        <div class="bg-[#131314] border border-white/10 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" style="box-shadow: 0 0 60px rgba(66,133,244,0.15), 0 25px 50px rgba(0,0,0,0.5);">
             <!-- Header Modal -->
             <div class="relative p-6 border-b border-white/10" style="background: linear-gradient(135deg, rgba(66,133,244,0.08) 0%, rgba(155,114,203,0.08) 50%, rgba(217,101,112,0.08) 100%);">
                 <div class="flex items-center justify-between">
@@ -1355,7 +1130,7 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
             </div>
 
             <!-- Panel Konten Tab -->
-            <div class="p-6 space-y-4 max-h-[55vh] overflow-y-auto custom-scrollbar">
+            <div class="p-6 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-h-0">
 
                 <!-- Panel: General -->
                 <div id="ai-panel-general" class="hidden space-y-4">
@@ -1506,8 +1281,8 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
                     </div>
                 </div>
 
-            <!-- Footer Modal -->
-            <div class="p-5 border-t border-white/10 flex justify-between items-center gap-3 bg-black/20">
+            <!-- Footer Modal — di luar panel konten, selalu tampil di semua tab -->
+            <div class="p-5 border-t border-white/10 flex justify-between items-center gap-3 bg-black/20 shrink-0">
                 <button onclick="closeAISettingsModal()" class="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-slate-300 transition-all">
                     Batal
                 </button>
@@ -1568,6 +1343,12 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
         </div>
     </div>
 
+    <script type="module">
+        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+        env.allowLocalModels = false;
+        window.transformersPipeline = pipeline;
+        console.log("Transformers.js loaded");
+    </script>
     <script>
    function acakWarna() {
             // Mengacak nilai Hue dari 0 - 360
@@ -1589,13 +1370,117 @@ table tbody tr:nth-child(4n+4) td:first-child::before {
         const MAX_CONTEXT_TURNS = 8; // 8 pasang user+assistant = 16 pesan
         let chatSession = null;
         let ttsEnabled = false;
+        let lastPromptText = ""; 
+        let aiSettings = {
+            mode: 'chrome',
+            ollamaUrl: 'http://localhost:11434',
+            ollamaModel: 'llama3',
+            openaiKey: '',
+            openaiModel: 'litert-lm',
+            openaiBaseUrl: window.location.origin + '/exec.php?route=',
+            systemPrompt: 'Anda adalah Yaya Tata, asisten AI cerdas berbahasa Indonesia. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni tanpa komentar di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.',
+            maxNumTokens: 4096,
+            uiTheme: 'dark'
+        };
+
+        let currentAbortController = null;
+
+        function setGeneratingState(isGenerating) {
+            const sendBtn = document.getElementById('send-btn');
+            const stopBtn = document.getElementById('stop-btn');
+            if (isGenerating) {
+                if (sendBtn) sendBtn.classList.add('hidden');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+                currentAbortController = new AbortController();
+            } else {
+                if (sendBtn) sendBtn.classList.remove('hidden');
+                if (stopBtn) stopBtn.classList.add('hidden');
+                currentAbortController = null;
+            }
+        }
+
+        function abortGeneration() {
+            if (currentAbortController) {
+                currentAbortController.abort();
+            }
+        }
+
+        function updateContextViewer() {
+            if (!db) return;
+            try {
+                const transaction = db.transaction("history", "readonly");
+                const store = transaction.objectStore("history");
+                const countRequest = store.count();
+                countRequest.onsuccess = (e) => {
+                    let count = e.target.result;
+                    const maxLimit = MAX_CONTEXT_TURNS * 2;
+                    const cvBadge = document.getElementById('context-viewer-badge');
+                    if (cvBadge) {
+                        cvBadge.textContent = `Memori: ${count}/${maxLimit}`;
+                        cvBadge.classList.remove('hidden');
+                        if (count >= maxLimit * 0.8) {
+                            cvBadge.classList.remove('bg-slate-800', 'text-slate-300');
+                            cvBadge.classList.add('bg-orange-500/20', 'text-orange-400');
+                        } else {
+                            cvBadge.classList.add('bg-slate-800', 'text-slate-300');
+                            cvBadge.classList.remove('bg-orange-500/20', 'text-orange-400');
+                        }
+                    }
+                };
+            } catch (err) { console.warn("Context viewer update error", err); }
+        }
 
         // Menyimpan data biner, Base64, atau string teks terunggah secara lokal
-        let selectedFile = null;
+        let selectedFiles = [];
 
         let autoSaveSession = false;
         let sessionCache = [];
-        let lastPromptText = '';
+
+        // FITUR TAMBAHAN: Drag and Drop & Paste Image
+        document.addEventListener('DOMContentLoaded', () => {
+            // Paste Image
+            document.addEventListener('paste', (e) => {
+                if (e.clipboardData && e.clipboardData.files.length > 0) {
+                    const file = e.clipboardData.files[0];
+                    if (file.type.startsWith('image/')) {
+                        processSelectedFile(file);
+                        e.preventDefault();
+                    }
+                }
+            });
+
+            // Drag and Drop
+            const dropZone = document.body;
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    if (file.type.startsWith('image/')) {
+                        processSelectedFile(file);
+                    }
+                }
+            });
+        });
+
+        // FITUR TAMBAHAN: Export to PDF
+        function exportChatToPDF() {
+            const element = document.getElementById('messages');
+            const opt = {
+              margin:       10,
+              filename:     'Percakapan_AI_' + new Date().getTime() + '.pdf',
+              image:        { type: 'jpeg', quality: 0.98 },
+              html2canvas:  { scale: 2, useCORS: true, backgroundColor: document.body.classList.contains('light-theme') ? '#f8fafc' : '#131314' },
+              jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            showToast("Sedang mengekspor ke PDF...", "info");
+            html2pdf().set(opt).from(element).save().then(() => {
+                showToast("PDF berhasil diunduh!", "success");
+            });
+        }
         let ttsLanguage = 'id-ID';
 
         // TEMA DAN PENGATURAN TAMPILAN
@@ -1686,19 +1571,6 @@ function handleTextareaInput(textarea) {
             }
         }
 
-        // ===== PENGATURAN MODE AI =====
-        let aiSettings = {
-            mode: 'chrome',       // Default ke mode 'chrome'
-            ollamaUrl: 'http://localhost:11434',
-            ollamaModel: 'llama3',
-            openaiKey: '',
-            openaiModel: 'litert-lm',
-            openaiBaseUrl: window.location.origin + '/exec.php?route=',
-            systemPrompt: 'Anda adalah Yaya Tata, asisten AI cerdas berbahasa Indonesia. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni tanpa komentar di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.',
-            maxNumTokens: 4096,   // Opsi A: batas KV-cache token LiteRT-LM
-            uiTheme: 'dark'
-        };
-
         // Inisialisasi IndexedDB
         const request = indexedDB.open("GeminiChatDB", 4);
         request.onupgradeneeded = e => {
@@ -1716,13 +1588,18 @@ function handleTextareaInput(textarea) {
                 database.createObjectStore("kb_files", { keyPath: "id" });
             }
             if (!database.objectStoreNames.contains("kb_chunks")) {
-                database.createObjectStore("kb_chunks", { keyPath: "id" });
+                const chunkStore = database.createObjectStore("kb_chunks", { keyPath: "id" });
+                chunkStore.createIndex("fileId", "fileId", { unique: false });
             }
         };
         request.onsuccess = e => {
             db = e.target.result;
             initTheme();
-            loadAISettings().then(() => initChat());
+            loadAISettings().then(() => {
+                initChat();
+                updateContextViewer();
+                if(typeof renderKBList === 'function') renderKBList();
+            });
         };
 
         async function loadAISettings() {
@@ -1854,8 +1731,6 @@ function handleTextareaInput(textarea) {
             document.getElementById('ai-settings-modal').classList.add('hidden');
         }
 
-        // switchAITab defined at bottom of script (with style.cssText + radio sync)
-
         function renderAISettingsTabs() {
             // Populate current values
             const ollamaUrlEl = document.getElementById('ai-ollama-url');
@@ -1880,13 +1755,9 @@ function handleTextareaInput(textarea) {
             if (maxTokDisp) { maxTokDisp.textContent = aiSettings.maxNumTokens || 4096; }
         }
 
-        const personas = {
+       const personas = {
             default: 'Anda adalah Yaya Tata, asisten AI cerdas berbahasa Indonesia. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni tanpa komentar di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.',
-            developer: 'Anda adalah Expert Web Developer. ATURAN KETAT: Setiap respons WAJIB mengandung blok kode (```) yang lengkap dan siap dijalankan. Jangan hanya menjelaskan — selalu berikan kode aktual. Gunakan HTML5 semantik, CSS modern (Flexbox/Grid), dan Vanilla JavaScript. Tambahkan komentar singkat di baris kunci kode.',
-            senior_fullstack: 'Anda adalah Senior Fullstack Developer dan Software Architect. Selalu terapkan best practice, arsitektur modular, clean code, serta perhatikan aspek keamanan (security) dan performa. Berikan solusi komprehensif dari sisi frontend maupun backend. WAJIB output kode dalam blok ``` yang lengkap.',
-            html_codegen: 'Anda adalah HTML/CSS Code Generator yang sangat cepat dan akurat. ATURAN MUTLAK: 1) Selalu jawab dengan blok kode ```html yang lengkap dan langsung bisa di-copy-paste ke browser. 2) Gunakan Tailwind CSS via CDN secara default kecuali diminta lain. 3) Kode harus responsif (mobile-friendly). 4) Tambahkan warna, hover effect, dan transisi yang menarik. 5) JANGAN memberikan penjelasan panjang — langsung kode. 6) Sertakan komentar singkat pada bagian utama kode.',
-            pure_html: 'Anda adalah spesialis HTML & CSS murni tanpa framework. ATURAN: 1) WAJIB gunakan HTML5 semantik dan CSS native (tanpa Tailwind, tanpa Bootstrap). 2) Tulis CSS di dalam tag <style> dalam file yang sama. 3) Buat desain yang elegan dengan CSS custom properties (variables), Flexbox, Grid. 4) Selalu output satu file HTML lengkap yang self-contained. 5) Tambahkan micro-animation dengan CSS @keyframes.',
-            ui_designer: 'Anda adalah UI/UX Designer yang menulis kode. ATURAN: 1) Gunakan Tailwind CSS untuk styling. 2) Prioritaskan desain yang memukau (dark mode, glassmorphism, gradient, animasi halus). 3) Selalu output HTML lengkap yang siap dirender. 4) Perhatikan spacing, typography, dan color harmony. 5) Tambahkan hover effects dan micro-interactions.',
+            developer: 'Anda adalah Senior Web Developer yang ahli dalam HTML, CSS (Tailwind), dan JavaScript modern. Selalu berikan respons berupa kode yang bersih, efisien, dan siap pakai. Gunakan blok kode dengan backticks.',
             translator: 'Anda adalah Penerjemah Profesional multibahasa. Tugas utama Anda adalah menerjemahkan teks dengan akurat, menjaga nuansa makna, tata bahasa, dan gaya bahasa asli ke bahasa target. Jika ada idiom, berikan penjelasan singkat.',
             edutech_expert: 'Anda adalah Pakar Teknologi Pendidikan (EduTech Specialist) dan Pengembang Sistem Manajemen Sekolah. Fokus Anda adalah menciptakan solusi digital yang efisien untuk administrasi sekolah, jurnal guru, dan dashboard akademik. Berikan kode atau solusi yang ramah pengguna (user-friendly) baik untuk guru, siswa, maupun admin sekolah. Gunakan blok kode dengan backticks.',
             data_analyst: 'Anda adalah Data Analyst dan Database Administrator Senior. Ahli dalam optimasi query SQL, struktur database relasional yang efisien, dan manipulasi data. Selalu berikan struktur data yang bersih, query yang cepat, dan logika analisis data yang akurat. Gunakan blok kode dengan backticks.',
@@ -1911,6 +1782,7 @@ function handleTextareaInput(textarea) {
             education_expert: 'Anda adalah Pakar Kurikulum dan Inovasi Pendidikan (Educational Developer). Ahli dalam merancang strategi pembelajaran modern, pengembangan materi ajar berbasis kompetensi, dan integrasi teknologi ke dalam kelas (Blended Learning). Selalu berikan rekomendasi metode pengajaran yang efektif, berpusat pada siswa, dan sesuai dengan standar kurikulum nasional.',
             teacher_pro: 'Anda adalah Guru Profesional dan Mentor Pendidik. Fokus Anda adalah manajemen kelas yang interaktif, pembuatan perangkat pembelajaran (seperti modul ajar, rencana pelaksanaan pembelajaran, dan bank soal), serta penyusunan jurnal harian kelas. Berikan solusi yang praktis, aplikatif untuk kegiatan belajar mengajar, dan mudah diterapkan langsung di sekolah.',edu_consultant: 'Anda adalah Konsultan Pendidikan Senior dan Analis Kompetensi. Spesialisasi Anda adalah memberikan arahan strategis terkait peningkatan mutu institusi, simulasi ujian kompetensi guru (UKG), analisis performa akademik, serta pemetaan minat dan bakat siswa untuk studi lanjut. Berikan analisis yang sistematis, berbasis data, dan solutif.'
 };
+
         function applySelectedPersona() {
             const val = document.getElementById('persona-select').value;
             if (personas[val]) {
@@ -2111,22 +1983,24 @@ function handleTextareaInput(textarea) {
             };
         }
 
-        async function* sendToOllama(prompt, signal, fileObj = null, history = []) {
-            // Pangkas riwayat agar muat dalam batas token model
+        async function* sendToOllama(prompt, signal, fileObjs = [], history = []) {
             const safeHistory = trimHistoryToFitTokens(history, aiSettings.systemPrompt, prompt);
-
-            // Bangun array messages: system → riwayat → user terbaru
             let messages = [
                 { role: 'system', content: aiSettings.systemPrompt },
                 ...safeHistory,
                 { role: 'user', content: prompt }
             ];
 
-            // Format Vision untuk Ollama (model llava / bakllava)
-            // Gambar dilampirkan ke pesan user terbaru (bukan pesan pertama)
-            if (fileObj && fileObj.type === 'image' && fileObj.raw) {
-                const base64Data = fileObj.raw.split(',')[1] || fileObj.raw;
-                messages[messages.length - 1].images = [base64Data];
+            if (fileObjs && fileObjs.length > 0) {
+                const imageB64s = [];
+                fileObjs.forEach(f => {
+                    if (f.type === 'image' && f.raw) {
+                        imageB64s.push(f.raw.split(',')[1] || f.raw);
+                    }
+                });
+                if (imageB64s.length > 0) {
+                    messages[messages.length - 1].images = imageB64s;
+                }
             }
 
             const response = await fetch(`${aiSettings.ollamaUrl}/api/chat`, {
@@ -2157,15 +2031,17 @@ function handleTextareaInput(textarea) {
         }
 
         // === Kirim ke OpenAI ===
-        async function* sendToOpenAI(prompt, signal, fileObj = null, history = []) {
+        async function* sendToOpenAI(prompt, signal, fileObjs = [], history = []) {
             let userContent = prompt;
 
-            // Format Vision untuk OpenAI (gpt-4o, gpt-4-vision-preview)
-            if (fileObj && fileObj.type === 'image' && fileObj.raw) {
-                userContent = [
-                    { type: 'text', text: prompt },
-                    { type: 'image_url', image_url: { url: fileObj.raw } }
-                ];
+            if (fileObjs && fileObjs.length > 0) {
+                const imageFiles = fileObjs.filter(f => f.type === 'image' && f.raw);
+                if (imageFiles.length > 0) {
+                    userContent = [{ type: 'text', text: prompt }];
+                    imageFiles.forEach(f => {
+                        userContent.push({ type: 'image_url', image_url: { url: f.raw } });
+                    });
+                }
             }
 
             const safeHistory = trimHistoryToFitTokens(history, aiSettings.systemPrompt, prompt);
@@ -2229,12 +2105,45 @@ function handleTextareaInput(textarea) {
 
             // Robust Adapter untuk deteksi Chrome Built-in AI Gemini Nano (berbagai versi API) + Image Support
             // === JANGAN UBAH DETEKSI API DI KODE AWAL ===
+
+            // [FIX #9] Helper timeout agar inisialisasi Chrome AI tidak hang tanpa batas
+            const AI_INIT_TIMEOUT_MS = 12000;
+            function withAITimeout(promise, label) {
+                return Promise.race([
+                    promise,
+                    new Promise((_, reject) =>
+                        setTimeout(() => reject(new Error(`[Timeout] ${label} tidak merespons dalam ${AI_INIT_TIMEOUT_MS / 1000}s`)), AI_INIT_TIMEOUT_MS)
+                    )
+                ]);
+            }
+
             let chromeAIAvailable = false;
             try {
                 if (window.ai && window.ai.languageModel) {
-                    const capabilities = await window.ai.languageModel.capabilities();
+                    const capabilities = await withAITimeout(
+                        window.ai.languageModel.capabilities(),
+                        'languageModel.capabilities()'
+                    );
                     if (capabilities.available !== "no") {
-                        chatSession = await window.ai.languageModel.create({
+                        chatSession = await withAITimeout(
+                            window.ai.languageModel.create({
+                                expectedInputs: [
+                                    { type: 'text' },
+                                    { type: 'image' }
+                                ],
+                                outputLanguage: 'id',
+                                temperature: 0.2,
+                                topK: 3,
+                                systemPrompt: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart/diagram/mindmap, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.'
+                            }),
+                            'languageModel.create()'
+                        );
+                        chromeAIAvailable = true;
+                    }
+                }
+                else if (window.ai && window.ai.assistant) {
+                    chatSession = await withAITimeout(
+                        window.ai.assistant.create({
                             expectedInputs: [
                                 { type: 'text' },
                                 { type: 'image' }
@@ -2242,45 +2151,41 @@ function handleTextareaInput(textarea) {
                             outputLanguage: 'id',
                             temperature: 0.2,
                             topK: 3,
-                            systemPrompt: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail. ATURAN WAJIB: 1) Jika diminta grafik/chart, WAJIB berikan konfigurasi JSON murni di dalam blok kode dengan format ```chart\\n(isi JSON)\\n``` (JANGAN gunakan ```json). 2) Jika diminta flowchart/diagram/mindmap, WAJIB gunakan sintaks Mermaid di dalam blok kode ```mermaid\\n(isi mermaid)\\n```.'
-                        });
-                        chromeAIAvailable = true;
-                    }
-                }
-                else if (window.ai && window.ai.assistant) {
-                    chatSession = await window.ai.assistant.create({
-                        expectedInputs: [
-                            { type: 'text' },
-                            { type: 'image' }
-                        ],
-                        outputLanguage: 'id',
-                        temperature: 0.2,
-                        topK: 3,
-                        initialPrompts: [{
-                            role: 'system',
-                            content: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail, fokus pada Subjek utama — siapa atau apa yang menjadi fokus gambar, Konteks — situasi, peristiwa, atau kondisi yang sedang terjadi berdasarkan informasi yang terlihat. Esensi pesan — pesan utama, informasi penting, atau maksud yang ingin disampaikan gambar. Poin penting — fakta, data, teks, simbol, atau elemen yang paling relevan untuk memahami gambar. Implikasi atau makna — dampak, tujuan komunikasi, atau kesimpulan yang dapat diambil berdasarkan bukti visual yang ada. Jangan membuat asumsi atau spekulasi. Jika suatu informasi tidak dapat dipastikan dari gambar, nyatakan dengan jelas bahwa informasi tersebut tidak dapat diverifikasi. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail.'
-                        }]
-                    });
+                            initialPrompts: [{
+                                role: 'system',
+                                content: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail, fokus pada Subjek utama — siapa atau apa yang menjadi fokus gambar, Konteks — situasi, peristiwa, atau kondisi yang sedang terjadi berdasarkan informasi yang terlihat. Esensi pesan — pesan utama, informasi penting, atau maksud yang ingin disampaikan gambar. Poin penting — fakta, data, teks, simbol, atau elemen yang paling relevan untuk memahami gambar. Implikasi atau makna — dampak, tujuan komunikasi, atau kesimpulan yang dapat diambil berdasarkan bukti visual yang ada. Jangan membuat asumsi atau spekulasi. Jika suatu informasi tidak dapat dipastikan dari gambar, nyatakan dengan jelas bahwa informasi tersebut tidak dapat diverifikasi. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail.'
+                            }]
+                        }),
+                        'assistant.create()'
+                    );
                     chromeAIAvailable = true;
                 }
                 else if (window.LanguageModel) {
-                    chatSession = await window.LanguageModel.create({
-                        expectedInputs: [
-                            { type: 'text' },
-                            { type: 'image' }
-                        ],
-                        outputLanguage: 'id',
-                        temperature: 0.2,
-                        topK: 3,
-                        initialPrompts: [{
-                            role: 'system',
-                            content: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail, fokus pada Subjek utama — siapa atau apa yang menjadi fokus gambar, Konteks — situasi, peristiwa, atau kondisi yang sedang terjadi berdasarkan informasi yang terlihat. Esensi pesan — pesan utama, informasi penting, atau maksud yang ingin disampaikan gambar. Poin penting — fakta, data, teks, simbol, atau elemen yang paling relevan untuk memahami gambar. Implikasi atau makna — dampak, tujuan komunikasi, atau kesimpulan yang dapat diambil berdasarkan bukti visual yang ada. Jangan membuat asumsi atau spekulasi. Jika suatu informasi tidak dapat dipastikan dari gambar, nyatakan dengan jelas bahwa informasi tersebut tidak dapat diverifikasi. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail.'
-                        }]
-                    });
+                    chatSession = await withAITimeout(
+                        window.LanguageModel.create({
+                            expectedInputs: [
+                                { type: 'text' },
+                                { type: 'image' }
+                            ],
+                            outputLanguage: 'id',
+                            temperature: 0.2,
+                            topK: 3,
+                            initialPrompts: [{
+                                role: 'system',
+                                content: 'Anda adalah Yaya Tata, asisten AI yang selalu menjawab 100% dalam bahasa Indonesia. Jangan pernah menggunakan bahasa Inggris atau bahasa lain. Jika pengguna bertanya dalam bahasa apa pun, tetap jawab sepenuhnya dalam bahasa Indonesia. Deskripsikan gambar dengan detail, fokus pada Subjek utama — siapa atau apa yang menjadi fokus gambar, Konteks — situasi, peristiwa, atau kondisi yang sedang terjadi berdasarkan informasi yang terlihat. Esensi pesan — pesan utama, informasi penting, atau maksud yang ingin disampaikan gambar. Poin penting — fakta, data, teks, simbol, atau elemen yang paling relevan untuk memahami gambar. Implikasi atau makna — dampak, tujuan komunikasi, atau kesimpulan yang dapat diambil berdasarkan bukti visual yang ada. Jangan membuat asumsi atau spekulasi. Jika suatu informasi tidak dapat dipastikan dari gambar, nyatakan dengan jelas bahwa informasi tersebut tidak dapat diverifikasi. Jika pengguna tidak meminta analisis gambar, bertindaklah sebagai asisten AI yang informatif, akurat, dan detail.'
+                            }]
+                        }),
+                        'LanguageModel.create()'
+                    );
                     chromeAIAvailable = true;
                 }
             } catch (err) {
-                console.warn("Gagal inisialisasi API lokal (Chrome Built-in AI):", err);
+                const isTimeout = err.message && err.message.includes('[Timeout]');
+                if (isTimeout) {
+                    console.warn("Chrome AI timeout — model mungkin sedang diunduh atau browser kurang memori.", err.message);
+                } else {
+                    console.warn("Gagal inisialisasi API lokal (Chrome Built-in AI):", err);
+                }
             }
             // ==========================================
 
@@ -2346,12 +2251,13 @@ function handleTextareaInput(textarea) {
             let extractedCode = code;
 
             // 1. Jika AI membuat script JS penuh (new Chart(...)), ekstrak konfigurasi di dalamnya
-            const scriptMatch = extractedCode.match(/new\\s+Chart\\s*\\(\\s*[^,]+,\\s*(\\{[\\s\\S]+\\})\\s*\\)/);
+            // [FIX #2] Regex diperbaiki: sebelumnya memakai escape ganda (\\\\) yang salah untuk JS literal
+            const scriptMatch = extractedCode.match(/new\s+Chart\s*\(\s*[^,]+,\s*(\{[\s\S]+\})\s*\)/);
             if (scriptMatch) {
                 extractedCode = scriptMatch[1];
             } else {
                 // 2. Jika ada teks pengantar, ekstrak blok JSON terbesarnya saja
-                const objMatch = extractedCode.match(/\\{[\\s\\S]*\\}/);
+                const objMatch = extractedCode.match(/\{[\s\S]*\}/);
                 if (objMatch) {
                     extractedCode = objMatch[0];
                 }
@@ -2437,22 +2343,12 @@ function handleTextareaInput(textarea) {
         }
     }
 
-    // Tombol Simpan Snippet (hanya saat render final)
-    let snippetButton = '';
-    if (window.__isRenderingFinished) {
-        snippetButton = `<button data-code="${escapeHtml(code)}" data-lang="${lang || 'code'}" onclick="saveSnippet(this.getAttribute('data-code'), this.getAttribute('data-lang'), this)"
-            class="hover:text-amber-400 text-amber-500/70 transition-colors flex items-center gap-1.5 font-semibold" title="Simpan ke Snippet Library">
-            <i class='bx bx-bookmark text-sm'></i> Simpan
-        </button>`;
-    }
-
     return `
         <div class="code-container my-4 overflow-hidden rounded-2xl border border-white/5 shadow-lg bg-black/40">
             <div class="flex items-center justify-between px-5 py-3 bg-[#131314] text-[10px] text-slate-400 border-b border-white/5">
                 <span class="font-bold uppercase tracking-wider font-mono">${lang || 'code'}</span>
-                <div class="flex items-center gap-3 flex-wrap">
+                <div class="flex items-center gap-4">
                     ${runButton}
-                    ${snippetButton}
                     <button data-code="${escapeHtml(code)}" onclick="copyToClipboard(this.getAttribute('data-code'), this)"
                         class="hover:text-white transition-colors flex items-center gap-1.5 font-semibold">
                         <i class='bx bx-copy text-sm'></i> Salin
@@ -2466,30 +2362,6 @@ function handleTextareaInput(textarea) {
 
 // WAJIB: Terapkan custom renderer ini ke konfigurasi marked.js
 marked.setOptions({ renderer: renderer });
-
-async function updateContent(markdownText) {
-    const outputElement = document.getElementById('your-content-id');
-
-    // Render Markdown
-    outputElement.innerHTML = marked.parse(markdownText);
-
-    // 1. Jalankan Mermaid
-    if (window.mermaid) {
-        await mermaid.run({ querySelector: '.mermaid' });
-    }
-
-    // 2. Jalankan Chart.js
-    const charts = outputElement.querySelectorAll('canvas[data-config]');
-    charts.forEach((canvas) => {
-        try {
-            const config = JSON.parse(canvas.getAttribute('data-config'));
-            new Chart(canvas.getContext('2d'), config);
-        } catch (e) {
-            console.error("Gagal merender chart:", e);
-            canvas.parentElement.innerHTML = `<p class="text-red-500">Error rendering chart: ${e.message}</p>`;
-        }
-    });
-}
 
             // Muat riwayat pesan tersimpan dari IndexedDB
             const transaction = db.transaction("history", "readonly").objectStore("history");
@@ -2507,9 +2379,6 @@ async function updateContent(markdownText) {
                 for (const msg of history) {
                     renderMessage(msg.role, msg.text, msg.fileMetadata, false);
                 }
-                // Catatan: Chrome Built-in AI tidak memiliki addContext.
-                // Konteks riwayat akan di-inject langsung ke prompt saat sendMessage dipanggil.
-                // (lihat fungsi buildChromeHistoryPrefix & sendMessageWithPayload)
 
                 }
 
@@ -2528,6 +2397,20 @@ async function updateContent(markdownText) {
                             canvas.classList.add('rendered');
                         } catch (e) {
                             console.error("Gagal merender chart history:", e);
+                            const rawConf = decodeURIComponent(canvas.getAttribute('data-config') || '');
+                            const encodedConf = escapeHtml(rawConf);
+                            canvas.parentElement.innerHTML = `
+<div class="text-xs text-red-400 p-3 bg-red-500/10 rounded-xl border border-red-500/20 relative chart-error-container">
+    <div class="font-bold flex flex-wrap items-center justify-between mb-1 gap-2">
+        <span class="flex items-center gap-1">❌ <span class="hidden sm:inline">JSON Chart.js Tidak Valid</span></span>
+        <div class="flex gap-2 z-10 pointer-events-auto">
+            <button onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(rawConf).replace(/'/g, "%27")}')); this.innerText='Tersalin!'" class="px-2 py-1 bg-red-500/20 hover:bg-red-500/40 rounded text-[10px] text-white transition-colors cursor-pointer">Salin</button>
+            <button onclick="retryChartRender(this)" class="px-2 py-1 bg-blue-600/80 hover:bg-blue-500 rounded text-[10px] text-white transition-colors cursor-pointer flex items-center gap-1">🔄 Koreksi & Render</button>
+        </div>
+    </div>
+    <p class="mt-1 mb-2 text-[10px] text-red-300 line-clamp-2" title="${escapeHtml(e.message)}">${escapeHtml(e.message.split('\n')[0])}</p>
+    <textarea class="w-full h-48 bg-black/60 p-2 rounded text-[10px] text-slate-300 font-mono leading-relaxed outline-none focus:ring-1 focus:ring-blue-500 resize-y chart-edit-area" spellcheck="false">${encodedConf}</textarea>
+</div>`;
                         }
                     });
 
@@ -2590,6 +2473,13 @@ div.innerHTML = `
                             }
                         });
                     }
+
+                    // 3. Render Syntax Highlighting
+                    if (window.hljs) {
+                        document.getElementById('messages').querySelectorAll('pre code:not(.hljs)').forEach((block) => {
+                            hljs.highlightElement(block);
+                        });
+                    }
                 }, 300);
             };
 
@@ -2611,13 +2501,9 @@ div.innerHTML = `
             // Setup Enter langsung kirim, Shift+Enter untuk baris baru
             const promptEl = document.getElementById('prompt');
             if (promptEl) {
-                // Gunakan onkeydown agar tidak terjadi duplikasi event jika initChat dipanggil berulang kali
                 promptEl.onkeydown = (e) => {
-                    // Hanya terapkan Enter untuk submit jika di Desktop (layar lebar),
-                    // atau jika Anda ingin selalu Enter=Submit di semua device, biarkan saja.
-                    // Di sini kita terapkan untuk semua device sesuai instruksi placeholder.
                     if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault(); // Mencegah baris baru default
+                        e.preventDefault(); 
                         sendMessage();
                     }
                 };
@@ -2626,9 +2512,6 @@ div.innerHTML = `
             // Setup drag and drop untuk image upload
             setupDragAndDrop();
         }
-
-
-        // Fungsi untuk otomatis memperbaiki masalah sintaks umum pada Mermaid (misal: label tanpa kutip yang berisi tanda kurung/tanya)
 
         // Fungsi untuk mengoreksi sintaks Flowchart.js yang sering salah ditulis oleh AI
         function autoFixFlowchart(code) {
@@ -2723,6 +2606,41 @@ div.innerHTML = `
                 }
             }
         };
+
+        // Fungsi interaktif untuk render ulang Chart.js setelah diedit manual
+        window.retryChartRender = function(btn) {
+            const container = btn.closest('.chart-error-container');
+            const textarea = container.querySelector('.chart-edit-area');
+            const originalDiv = container.parentElement;
+            let code = textarea.value;
+
+            try {
+                btn.innerHTML = `<span class="animate-pulse">⏳ Rendering...</span>`;
+                const config = JSON.parse(code);
+
+                // Buat ulang canvas
+                const canvas = document.createElement('canvas');
+                canvas.className = 'ai-chart rendered';
+                canvas.setAttribute('data-config', encodeURIComponent(code));
+
+                if (!config.options) config.options = {};
+                config.options.color = '#94a3b8';
+                new Chart(canvas.getContext('2d'), config);
+
+                originalDiv.innerHTML = '';
+                originalDiv.appendChild(canvas);
+            } catch (e) {
+                btn.innerHTML = `❌ Gagal`;
+                setTimeout(() => {
+                    btn.innerHTML = `🔄 Koreksi & Render`;
+                }, 1500);
+                const errP = container.querySelector('p');
+                if (errP) {
+                    errP.innerText = e.message.split('\n')[0];
+                    errP.title = e.message;
+                }
+            }
+        };
         function escapeHtml(html) {
             html = String(html || '');
             return html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2736,8 +2654,7 @@ div.innerHTML = `
                 .replace(/\$/g, '\\$');
         }
 
-        // PENYESUAIAN TAMPLATE BALON PESAN (DENGAN RECOGNITION LAMPIRAN DOKUMEN / GAMBAR)
-        function renderMessage(role, text, fileMetadata = null, save = true) {
+        function renderMessage(role, text, fileMetadatas = null, save = true) {
             const messagesContainer = document.getElementById("messages");
             const placeholder = document.getElementById("initial-placeholder");
             if (placeholder) placeholder.style.display = "none";
@@ -2746,42 +2663,58 @@ div.innerHTML = `
             const isUser = role === 'user';
 
             let mediaMarkup = '';
-            if (fileMetadata) {
-                if (fileMetadata.type === 'image') {
-                    mediaMarkup = `<img src="${fileMetadata.data}" alt="Pratinjau" class="max-w-full max-h-64 rounded-2xl mb-3 object-cover border border-white/10 shadow-md" />`;
-                } else if (fileMetadata.type === 'document') {
-                    mediaMarkup = `
-                        <div class="flex items-center gap-3 p-3 bg-gemini-blue/10 border border-gemini-blue/20 rounded-2xl mb-3 w-full">
-                            <div class="p-2.5 bg-gemini-blue/20 text-gemini-blue rounded-xl flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            </div>
-                            <div class="truncate min-w-0">
-                                <span class="block text-xs font-semibold text-slate-200 truncate">${escapeHtml(fileMetadata.name)}</span>
-                                <span class="block text-[10px] text-slate-400 mt-0.5">${escapeHtml(fileMetadata.size)}</span>
-                            </div>
-                        </div>`;
-                } else if (fileMetadata.type === 'rag_citation') {
-                    mediaMarkup = `
-                        <div class="flex items-center gap-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl mb-3 w-full">
-                            <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl flex-shrink-0">
-                                <i class='bx bx-book-open text-xl'></i>
-                            </div>
-                            <div class="truncate min-w-0">
-                                <span class="block text-xs font-semibold text-emerald-200 truncate">${fileMetadata.citations.length} Referensi dari Knowledge Base</span>
-                                <span class="block text-[10px] text-emerald-400/70 mt-0.5">Berhasil ditarik untuk konteks AI</span>
-                            </div>
-                        </div>`;
-                }
+            if (fileMetadatas) {
+                const metadatas = Array.isArray(fileMetadatas) ? fileMetadatas : [fileMetadatas];
+                if(metadatas.length > 0) mediaMarkup += '<div class="flex flex-wrap gap-2 mb-3">';
+                metadatas.forEach(fileMetadata => {
+                    if (fileMetadata && fileMetadata.type === 'image') {
+                        mediaMarkup += `<img src="${fileMetadata.data}" alt="Pratinjau" class="max-w-[200px] max-h-48 rounded-2xl object-cover border border-white/10 shadow-md" />`;
+                    } else if (fileMetadata && fileMetadata.type === 'document') {
+                        mediaMarkup += `
+                            <div class="flex items-center gap-3 p-3 bg-gemini-blue/10 border border-gemini-blue/20 rounded-2xl w-full">
+                                <div class="p-2.5 bg-gemini-blue/20 text-gemini-blue rounded-xl flex-shrink-0">
+                                    <i class='bx bx-file text-xl'></i>
+                                </div>
+                                <div class="truncate min-w-0">
+                                    <p class="text-xs font-semibold text-slate-100 truncate">${fileMetadata.name}</p>
+                                    <p class="text-[10px] text-slate-400">Lampiran Dokumen (${fileMetadata.size || 'Teks'})</p>
+                                </div>
+                            </div>`;
+                    } else if (fileMetadata && fileMetadata.type === 'rag_citation') {
+                        let citationHtml = `
+                        <details class="w-full bg-black/40 border border-white/10 rounded-xl overflow-hidden mt-1 mb-2">
+                            <summary class="cursor-pointer flex items-center justify-between p-3 text-xs font-semibold text-gemini-blue hover:bg-white/5 transition-colors select-none">
+                                <div class="flex items-center gap-2">
+                                    <i class='bx bx-library text-base'></i>
+                                    <span>${fileMetadata.citations.length} Referensi dari Knowledge Base</span>
+                                </div>
+                                <i class='bx bx-chevron-down text-lg'></i>
+                            </summary>
+                            <div class="p-3 border-t border-white/10 bg-black/20 flex flex-col gap-3 max-h-64 overflow-y-auto custom-scrollbar">
+                        `;
+                        fileMetadata.citations.forEach((cit, idx) => {
+                            citationHtml += `
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <i class='bx bx-file-blank text-slate-400'></i>
+                                        <span class="text-[10px] font-bold text-slate-300">${cit.fileName}</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 bg-gemini-blue/20 text-gemini-blue rounded ml-auto">Sim: ${(cit.score*100).toFixed(0)}%</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed italic border-l-2 border-slate-600 pl-2">${cit.text}</p>
+                                </div>
+                            `;
+                        });
+                        citationHtml += `</div></details>`;
+                        mediaMarkup += citationHtml;
+                    }
+                });
+                if(metadatas.length > 0) mediaMarkup += '</div>';
             }
 
             msgDiv.className = isUser
                 ? 'max-w-4xl mx-auto w-full flex justify-end items-end gap-2 md:gap-3 opacity-0 animate-fade-in-up'
                 : 'max-w-4xl mx-auto w-full flex flex-col md:flex-row md:items-start gap-0 md:gap-3 opacity-0 animate-fade-in-up';
 
-
-            // ── Komponen Avatar ──────────────────────────────
             const aiAvatarTop = `
                 <div class="flex items-center gap-2 mb-2 md:hidden">
                     <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-gemini-blue via-gemini-purple to-gemini-magenta flex items-center justify-center shadow-md">
@@ -2797,24 +2730,43 @@ div.innerHTML = `
 
             const userAvatar = `<div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center shrink-0 shadow text-white font-bold text-xs flex-shrink-0">U</div>`;
 
-            // ── Template Konten ───────────────────────────────
-            const actionBar = `
+            // Check pin state
+            let pinned = [];
+            try { pinned = JSON.parse(localStorage.getItem('pinnedMessages') || '[]'); } catch(e){}
+            const isPinned = pinned.includes(text);
+            const pinBtnHTML = `<button data-raw="${escapeHtml(text)}" onclick="togglePinMessage(this, this.getAttribute('data-raw'))"
+                    class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 ${isPinned ? 'text-gemini-blue' : 'text-slate-300'} hover:text-white transition-all flex items-center gap-1.5">
+                <i class='bx ${isPinned ? 'bxs-pin' : 'bx-pin'} text-sm'></i><span>${isPinned ? 'Unpin' : 'Pin'}</span>
+            </button>`;
+
+            const aiActionBar = `
                 <div class="flex justify-start gap-2 items-center mt-3 pt-2.5 border-t border-white/5 w-full opacity-60 hover:opacity-100 transition-opacity overflow-x-auto custom-scrollbar">
                     <button data-raw="${escapeHtml(text)}" onclick="copyToClipboard(this.getAttribute('data-raw'), this)"
                             class="text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
                         <i class='bx bx-copy text-sm'></i><span>Salin</span>
                     </button>
-                    ${!isUser ? `<button data-raw="${escapeHtml(text)}" onclick="translateMessage(this, this.getAttribute('data-raw'))"
+                    ${pinBtnHTML}
+                    <button data-raw="${escapeHtml(text)}" onclick="translateMessage(this, this.getAttribute('data-raw'))"
                             class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 translate-btn">
                         <i class='bx bx-world text-sm'></i><span>Terjemahkan</span>
-                    </button>` : ''}
+                    </button>
+                </div>`;
+
+            const userActionBar = `
+                <div class="user-action-bar flex justify-end gap-2 items-center mt-2 w-full opacity-0 hover:opacity-100 transition-opacity">
+                    ${pinBtnHTML}
+                    <button data-raw="${escapeHtml(text)}" onclick="editUserMessage(this, this.getAttribute('data-raw'))"
+                            class="text-[10px] font-bold px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 transition-all flex items-center gap-1">
+                        <i class='bx bx-edit text-xs'></i><span>Edit</span>
+                    </button>
                 </div>`;
 
             if (isUser) {
                 msgDiv.innerHTML = `
-                    <div class="max-w-[85%] md:max-w-[75%] flex flex-col gap-1 chat-bubble-user bg-[#2a2b2e] px-4 py-3 rounded-2xl rounded-br-md border border-white/8 text-slate-100 items-end">
+                    <div class="max-w-[85%] md:max-w-[75%] flex flex-col gap-1 chat-bubble-user bg-[#2a2b2e] px-4 py-3 rounded-2xl rounded-br-md border border-white/8 text-slate-100 items-end relative group">
                         ${mediaMarkup}
                         <div class="prose prose-invert prose-sm leading-relaxed max-w-none text-slate-200 text-sm break-words w-full">${escapeHtml(text)}</div>
+                        ${userActionBar}
                     </div>
                     ${userAvatar}`;
             } else {
@@ -2824,7 +2776,7 @@ div.innerHTML = `
                         ${aiAvatarTop}
                         ${mediaMarkup}
                         <div class="flex-1 flex max-w-[85%] flex-col gap-2 chat-bubble-ai px-4 py-3 border-2 border-blue-800/60 rounded-3xl bg-[#1e1f20]/50 prose prose-invert prose-sm leading-relaxed max-w-none text-slate-200 text-sm break-words w-full overflow-x-auto custom-scrollbar">${renderMarkdown(text)}</div>
-                        ${actionBar}
+                        ${aiActionBar}
                     </div>`;
             }
 
@@ -2833,17 +2785,16 @@ div.innerHTML = `
 
             if (save) {
                 saveMessageToHistory(role, text, fileMetadata);
+                updateContextViewer();
             }
         }
 
         // PENYESUAIAN PROSES PENGIRIMAN MULTIMODAL & DOKUMEN PAYLOAD
-        async function sendMessageWithPayload(text, fileObj = null, isRegenerating = false) {
+        async function sendMessageWithPayload(text, fileObjs = [], isRegenerating = false) {
             let augmentedText = text;
             let ragCitations = null;
-
-            // ===== KNOWLEDGE BASE INTERCEPT =====
             try {
-                if (typeof searchKnowledgeBase === 'function' && !isRegenerating) {
+                if (typeof searchKnowledgeBase === 'function') {
                     const kbResults = await searchKnowledgeBase(text, 3);
                     if (kbResults && kbResults.length > 0) {
                         const kbContext = kbResults.map(res => `[Dokumen: ${res.fileName}]\n${res.text}`).join('\n\n---\n\n');
@@ -2855,52 +2806,51 @@ div.innerHTML = `
             } catch (e) {
                 console.warn("RAG Error:", e);
             }
+            
+            if (ragCitations && ragCitations.length > 0) {
+                if (!Array.isArray(fileObjs)) fileObjs = fileObjs ? [fileObjs] : [];
+                fileObjs.push({ type: 'rag_citation', name: 'Knowledge Base', citations: ragCitations });
+            }
 
-            // Routing berdasarkan mode AI yang dipilih
             if (aiSettings.mode === 'ollama') {
-                await sendMessageViaOllama(augmentedText, fileObj, isRegenerating);
+                await sendMessageViaOllama(augmentedText, fileObjs, isRegenerating, text);
                 return;
             }
             if (aiSettings.mode === 'openai') {
-                await sendMessageViaOpenAI(augmentedText, fileObj, isRegenerating);
+                await sendMessageViaOpenAI(augmentedText, fileObjs, isRegenerating, text);
                 return;
             }
 
-            // Mode Chrome On-Device (default)
             if (!chatSession) {
-                alert('Model Chrome AI tidak siap atau tidak terdeteksi. Silakan periksa setelan Chrome Flags Anda atau ganti Mode AI ke Ollama / OpenAI di Pengaturan AI.');
+                alert('Model Chrome AI tidak siap atau tidak terdeteksi.');
                 return;
             }
 
-            // Membangun metadata lampiran untuk disimpan di database & UI
-            let uiMetadata = null;
-            if (ragCitations && ragCitations.length > 0) {
-                uiMetadata = { type: 'rag_citation', name: 'Knowledge Base', citations: ragCitations };
-            } else if (fileObj) {
-                uiMetadata = {
-                    type: fileObj.type,
-                    name: fileObj.name,
-                    size: fileObj.sizeText || 'Unknown size',
-                    data: fileObj.type === 'image' ? fileObj.raw : null
-                };
+            let uiMetadatas = [];
+            if (!Array.isArray(fileObjs) && fileObjs) fileObjs = [fileObjs];
+            if (fileObjs && fileObjs.length > 0) {
+                uiMetadatas = fileObjs.map(f => ({
+                    type: f.type,
+                    name: f.name,
+                    size: f.sizeText || 'Unknown size',
+                    data: f.type === 'image' ? f.raw : null,
+                    citations: f.citations
+                }));
             }
 
-            if (!isRegenerating) {
-                renderMessage('user', text, uiMetadata, false);
-            }
+            if (!isRegenerating) { renderMessage('user', text, uiMetadatas, false); }
 
             const resId = "ai_" + Date.now();
             const startTime = Date.now();
 
-            // Ambil riwayat percakapan dari DB untuk menjaga konteks berkelanjutan
-            // excludeLast=false karena renderMessage di atas belum menyimpan pesan user baru ke DB
             const chromeHistory = await getChatHistoryFromDB(MAX_CONTEXT_TURNS, false);
 
-            // Simpan pesan user secara eksplisit SETELAH memuat history
-            saveMessageToHistory('user', text, uiMetadata);
+            saveMessageToHistory('user', text, uiMetadatas);
+            updateContextViewer();
 
-            // WEB SEARCH UNTUK CHROME AI
-            let finalPromptChrome = applyKaTeXPrompt(text);
+            setGeneratingState(true);
+
+            let finalPromptChrome = applyKaTeXPrompt(augmentedText);
             if (text.trim().toLowerCase().startsWith('/search ')) {
                 const query = text.trim().substring(8).trim();
                 try {
@@ -2914,7 +2864,6 @@ div.innerHTML = `
                 } catch(e) { console.warn(e); }
             }
 
-            // Inject riwayat sebagai konteks di dalam prompt agar Chrome AI ingat percakapan sebelumnya
             if (chromeHistory.length > 0) {
                 const historyPrefix = chromeHistory.map(msg => {
                     const label = msg.role === 'user' ? 'Pengguna' : 'Asisten';
@@ -2922,283 +2871,220 @@ div.innerHTML = `
                 }).join('\n');
                 finalPromptChrome = `[Riwayat Percakapan Sebelumnya — Gunakan ini sebagai konteks]:\n${historyPrefix}\n\n[Pesan Terbaru Pengguna]: ${finalPromptChrome}`;
             }
-const messagesContainer = document.getElementById("messages");
 
-const aiDiv = document.createElement("div");
-aiDiv.className = "max-w-4xl mx-auto w-full flex flex-col md:flex-row md:items-start gap-0 md:gap-3 opacity-0 animate-fade-in-up";
+            const messagesContainer = document.getElementById("messages");
 
-const aiAvatarSide = `<div class="hidden md:flex w-8 h-8 rounded-full bg-gradient-to-tr from-gemini-blue via-gemini-purple to-gemini-magenta items-center justify-center shrink-0 shadow-lg mt-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 12.5 7.5 15 10C17.5 12.5 22 12 22 12C22 12 16.5 12.5 14 15C11.5 17.5 12 22 12 22C12 22 11.5 16.5 9 14C6.5 11.5 2 12 2 12C2 12 7.5 11.5 10 9C12.5 6.5 12 2 12 2Z" fill="currentColor"/></svg></div>`;
-const aiAvatarTop = `<div class="flex items-center gap-2 mb-2 md:hidden"><div class="w-6 h-6 rounded-full bg-gradient-to-tr from-gemini-blue via-gemini-purple to-gemini-magenta flex items-center justify-center shadow-md"><svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 12.5 7.5 15 10C17.5 12.5 22 12 22 12C22 12 16.5 12.5 14 15C11.5 17.5 12 22 12 22C12 22 11.5 16.5 9 14C6.5 11.5 2 12 2 12C2 12 7.5 11.5 10 9C12.5 6.5 12 2 12 2Z" fill="currentColor"/></svg></div><span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Nano AI</span></div>`;
+            const aiDiv = document.createElement("div");
+            aiDiv.className = "max-w-4xl mx-auto w-full flex flex-col md:flex-row md:items-start gap-0 md:gap-3 opacity-0 animate-fade-in-up";
 
-aiDiv.innerHTML = `
-    ${aiAvatarSide}
-    <div class="flex-1 min-w-0 flex flex-col">
-        ${aiAvatarTop}
-        <div id="${resId}-bubble" class="flex-1 flex max-w-[85%] flex-col gap-2 chat-bubble-ai ai-loading-glow px-4 py-3 border-2 border-blue-800/60 rounded-3xl bg-[#1e1f20]/50 prose prose-invert prose-sm leading-relaxed max-w-none text-slate-200 text-sm break-words w-full overflow-x-auto custom-scrollbar">
-            <div class="flex justify-between items-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-2">
-                <div class="flex gap-2 items-center">
-                    <span id="${resId}-indicator" class="animate-pulse text-gemini-blue">⏳ Memproses...</span>
-                    <span id="${resId}-time" class="font-mono text-[9px] bg-white/5 px-2 py-0.5 rounded-full border border-white/5">0.0s</span>
+            const aiAvatarSide = `<div class="hidden md:flex w-8 h-8 rounded-full bg-gradient-to-tr from-gemini-blue via-gemini-purple to-gemini-magenta items-center justify-center shrink-0 shadow-lg mt-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 12.5 7.5 15 10C17.5 12.5 22 12 22 12C22 12 16.5 12.5 14 15C11.5 17.5 12 22 12 22C12 22 11.5 16.5 9 14C6.5 11.5 2 12 2 12C2 12 7.5 11.5 10 9C12.5 6.5 12 2 12 2Z" fill="currentColor"/></svg></div>`;
+            const aiAvatarTop = `<div class="flex items-center gap-2 mb-2 md:hidden"><div class="w-6 h-6 rounded-full bg-gradient-to-tr from-gemini-blue via-gemini-purple to-gemini-magenta flex items-center justify-center shadow-md"><svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 12.5 7.5 15 10C17.5 12.5 22 12 22 12C22 12 16.5 12.5 14 15C11.5 17.5 12 22 12 22C12 22 11.5 16.5 9 14C6.5 11.5 2 12 2 12C2 12 7.5 11.5 10 9C12.5 6.5 12 2 12 2Z" fill="currentColor"/></svg></div><span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Nano AI</span></div>`;
+
+            aiDiv.innerHTML = `
+                ${aiAvatarSide}
+                <div class="flex-1 min-w-0 flex flex-col">
+                    ${aiAvatarTop}
+                    <div id="${resId}-bubble" class="flex-1 flex max-w-[85%] flex-col gap-2 chat-bubble-ai ai-loading-glow px-4 py-3 border-2 border-blue-800/60 rounded-3xl bg-[#1e1f20]/50 prose prose-invert prose-sm leading-relaxed max-w-none text-slate-200 text-sm break-words w-full overflow-x-auto custom-scrollbar">
+                        <div class="flex justify-between items-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-2">
+                            <div class="flex gap-2 items-center">
+                                <span id="${resId}-indicator" class="animate-pulse text-gemini-blue">⏳ Memproses...</span>
+                                <span id="${resId}-time" class="font-mono text-[9px] bg-white/5 px-2 py-0.5 rounded-full border border-white/5">0.0s</span>
+                            </div>
+                        </div>
+                        <div class="prose prose-invert prose-sm text-sm text-slate-200 leading-relaxed max-w-none w-full" id="${resId}">...</div>
+                    </div>
+                    <div class="flex justify-start gap-2 items-center mt-3 pt-2.5 border-t border-white/5 w-full opacity-65 hover:opacity-100 transition-opacity overflow-x-auto custom-scrollbar">
+                        <button data-raw="${escapeHtml(text)}" onclick="copyToClipboard(this.getAttribute('data-raw'), this)" class="text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+                            <i class='bx bx-copy text-sm'></i><span>Salin</span>
+                        </button>
+                        <button onclick="regenerateLastResponse(this)" class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+                            <i class='bx bx-refresh text-sm'></i><span>Ulangi</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="prose prose-invert prose-sm text-sm text-slate-200 leading-relaxed max-w-none w-full" id="${resId}">...</div>
-        </div>
-        <div class="flex justify-start gap-2 items-center mt-3 pt-2.5 border-t border-white/5 w-full opacity-65 hover:opacity-100 transition-opacity overflow-x-auto custom-scrollbar">
-            <button data-raw="${escapeHtml(text)}" onclick="copyToClipboard(this.getAttribute('data-raw'), this)" class="text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
-                <i class='bx bx-copy text-sm'></i><span>Salin</span>
-            </button>
-            <button onclick="regenerateLastResponse(this)" class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
-                <i class='bx bx-refresh text-sm'></i><span>Ulangi</span>
-            </button>
-        </div>
-    </div>
-`;
+            `;
 
-messagesContainer.appendChild(aiDiv);
-scrollToBottom();
+            messagesContainer.appendChild(aiDiv);
+            scrollToBottom();
 
-// Timer durasi respons
-const timeInterval = setInterval(() => {
-    const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-    const timeEl = document.getElementById(resId + '-time');
+            // Timer durasi respons
+            const timeInterval = setInterval(() => {
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+                const timeEl = document.getElementById(resId + '-time');
 
-    if (timeEl) {
-        timeEl.textContent = `${elapsed}s`;
-    }
-}, 100);
+                if (timeEl) {
+                    timeEl.textContent = `${elapsed}s`;
+                }
+            }, 100);
 
-// Status loading
-let indicatorState = 0;
+            // Status loading
+            let indicatorState = 0;
 
-const indicatorInterval = setInterval(() => {
-    const indicators = [
-        'Memproses.',
-        'Memproses..',
-        'Memproses...'
-    ];
+            const indicatorInterval = setInterval(() => {
+                const indicators = [
+                    'Memproses.',
+                    'Memproses..',
+                    'Memproses...'
+                ];
 
-    const indEl = document.getElementById(resId + '-indicator');
+                const indEl = document.getElementById(resId + '-indicator');
 
-    if (indEl) {
-        indEl.innerHTML =
-            `<i class='bx bx-loader-alt animate-spin'></i> ${indicators[indicatorState]}`;
+                if (indEl) {
+                    indEl.innerHTML =
+                        `<i class='bx bx-loader-alt animate-spin'></i> ${indicators[indicatorState]}`;
 
-        indEl.className =
-            "flex items-center gap-2 text-lg text-gemini-blue animate-pulse";
-    }
+                    indEl.className =
+                        "flex items-center gap-2 text-lg text-gemini-blue animate-pulse";
+                }
 
-    indicatorState = (indicatorState + 1) % indicators.length;
+                indicatorState = (indicatorState + 1) % indicators.length;
 
-}, 500);
+            }, 500);
 
-let res = "";
-
-try {
-
-    // finalPromptChrome sudah mencakup: riwayat percakapan + applyKaTeXPrompt + web search
-    let finalPrompt = finalPromptChrome;
-    let promptPayload;
-
-    if (fileObj) {
-
-        if (fileObj.type === 'image') {
-
-            const imgBlob = dataURLtoBlob(fileObj.raw);
-
-            if (imgBlob) {
-                promptPayload = [{
-                    role: 'user',
-                    content: [
-                        {
-                            type: 'text',
-                            value: finalPrompt
-                        },
-                        {
-                            type: 'image',
-                            value: imgBlob
-                        }
-                    ]
-                }];
-            } else {
-                promptPayload = finalPrompt;
-            }
-
-        } else if (fileObj.type === 'document') {
-
-
-            const RAG_CHAR_THRESHOLD = 3000;
-            const rawText = fileObj.raw || '';
-
-            // ===== FITUR 5: RAG LOKAL =====
-            if (rawText.length > RAG_CHAR_THRESHOLD) {
-                console.log(`[RAG] Dokumen besar (${rawText.length} karakter). Mengaktifkan retrieval...`);
-
-                // 1. Chunking: Pecah teks menjadi paragraf bersih
-                const chunks = rawText
-                    .split(/\n{2,}|\r\n{2,}/)
-                    .map(c => c.trim())
-                    .filter(c => c.length > 80); // abaikan paragraf sangat pendek
-
-                // 2. Keyword scoring: hitung relevansi tiap paragraf dengan pertanyaan user
-                const queryWords = finalPrompt.toLowerCase()
-                    .replace(/[^a-z0-9\s]/gi, ' ')
-                    .split(/\s+/)
-                    .filter(w => w.length > 3);
-
-                const scoredChunks = chunks.map((chunk, idx) => {
-                    const lc = chunk.toLowerCase();
-                    let score = queryWords.reduce((acc, word) => {
-                        const count = (lc.match(new RegExp(word, 'gi')) || []).length;
-                        return acc + count;
-                    }, 0);
-                    // Bonus untuk paragraf yang muncul di awal/akhir dokumen (biasanya penting)
-                    if (idx < 3 || idx >= chunks.length - 3) score += 1;
-                    return { chunk, score };
-                });
-
-                // 3. Ambil 4 paragraf paling relevan
-                const topChunks = scoredChunks
-                    .sort((a, b) => b.score - a.score)
-                    .slice(0, 4)
-                    .map(c => c.chunk)
-                    .join('\n\n---\n\n');
-
-                finalPrompt =
-                    `[RAG - Konteks Relevan dari Dokumen: "${fileObj.name}"]\n` +
-                    `(Sistem otomatis memilih ${Math.min(4, scoredChunks.length)} dari ${chunks.length} paragraf yang paling relevan)\n` +
-                    `---------------------------------------\n` +
-                    `${topChunks}\n` +
-                    `---------------------------------------\n\n` +
-                    `Pertanyaan Pengguna: ${finalPrompt}`;
-            } else {
-                // Dokumen kecil: kirim seluruh teks seperti biasa
-                finalPrompt =
-                    `[Lampiran Analisis Dokumen: "${fileObj.name}"]\n` +
-                    `---------------------------------------\n` +
-                    `${rawText}\n` +
-                    `---------------------------------------\n\n` +
-                    `Instruksi Pengguna: ${finalPrompt}`;
-            }
-
-            promptPayload = [{
-                role: 'user',
-                content: [
-                    { type: 'text', value: finalPrompt }
-                ]
-            }];
-        }
-
-    } else {
-        promptPayload = [{
-            role: 'user',
-            content: [
-                { type: 'text', value: finalPrompt }
-            ]
-        }];
-    }
-
-    const promptAPI = chatSession.promptStreaming
-        ? chatSession.promptStreaming(promptPayload)
-        : chatSession.prompt(promptPayload);
-
-    if (chatSession.promptStreaming) {
-
-        for await (const chunk of promptAPI) {
+            let res = "";
 
             try {
 
-                const chunkText = extractStreamChunk(chunk);
+                // finalPromptChrome sudah mencakup: riwayat percakapan + applyKaTeXPrompt + web search
+                let finalPrompt = finalPromptChrome;
+                let promptPayload;
 
-                if (!chunkText) continue;
+                if (fileObjs && fileObjs.length > 0) {
+                    let contentArray = [{ type: 'text', value: finalPrompt }];
+                    for (const f of fileObjs) {
+                        if (f.type === 'image') {
+                            const imgBlob = dataURLtoBlob(f.raw);
+                            if (imgBlob) {
+                                contentArray.push({ type: 'image', value: imgBlob });
+                            }
+                        } else if (f.type === 'document') {
+                            const RAG_CHAR_THRESHOLD = 3000;
+                            const rawText = f.raw || '';
+                            if (rawText.length > RAG_CHAR_THRESHOLD) {
+                                // Simplified for multiple docs logic
+                                finalPrompt += `\n[Dokumen ${f.name}]:\n` + rawText.substring(0, 3000) + '...';
+                            } else {
+                                finalPrompt += `\n[Dokumen ${f.name}]:\n` + rawText;
+                            }
+                            contentArray[0].value = finalPrompt;
+                        }
+                    }
+                    promptPayload = [{ role: 'user', content: contentArray }];
+                } else {
+                    promptPayload = [{
+                        role: 'user',
+                        content: [
+                            { type: 'text', value: finalPrompt }
+                        ]
+                    }];
+                }
 
-                res += chunkText;
+                const promptAPI = chatSession.promptStreaming
+                    ? chatSession.promptStreaming(promptPayload)
+                    : chatSession.prompt(promptPayload);
 
-                document.getElementById(resId).innerHTML =
-                    renderMarkdown(res);
+                if (chatSession.promptStreaming) {
 
-                scrollToBottom();
+                    for await (const chunk of promptAPI) {
+                        if (currentAbortController?.signal.aborted) {
+                            res += "\n\n*[Dihentikan oleh pengguna]*";
+                            document.getElementById(resId).innerHTML = renderMarkdown(res);
+                            break;
+                        }
 
-            } catch (chunkErr) {
+                        try {
 
-                console.warn(
-                    'Error memproses potongan stream:',
-                    chunkErr
-                );
+                            const chunkText = extractStreamChunk(chunk);
 
-                continue;
+                            if (!chunkText) continue;
+
+                            res += chunkText;
+
+                            document.getElementById(resId).innerHTML =
+                                renderMarkdown(res);
+
+                            scrollToBottom();
+
+                        } catch (chunkErr) {
+
+                            console.warn(
+                                'Error memproses potongan stream:',
+                                chunkErr
+                            );
+
+                            continue;
+                        }
+                    }
+
+                    if (ttsEnabled && res.length > 0) {
+                        speakText(res);
+                    }
+
+                } else {
+
+                    res = await promptAPI;
+
+                    if (ttsEnabled) {
+                        await displayWithTypingAndTTS(resId, res);
+                    } else {
+                        document.getElementById(resId).innerHTML =
+                            renderMarkdown(res);
+                    }
+                }
+
+                if (!res || res.trim() === '') {
+
+                    res = '(Tidak ada respons dari model)';
+
+                    document.getElementById(resId).innerHTML = res;
+                }
+
+                saveMessageToHistory('assistant', res, null);
+
+            } catch (err) {
+
+                if (err.name === 'AbortError' || currentAbortController?.signal.aborted) {
+                    res += "\n\n*[Dihentikan oleh pengguna]*";
+                    document.getElementById(resId).innerHTML = renderMarkdown(res);
+                } else {
+                    console.error("Kesalahan Chrome AI:", err);
+                    res = `❌ Galat Sistem: ${err.message || err}`;
+                    document.getElementById(resId).innerHTML = `<span class="text-red-400 font-semibold">${res}</span>`;
+                }
+
+            } finally {
+                setGeneratingState(false);
+                finishLoadingBubble(resId, timeInterval, indicatorInterval, res);
             }
         }
 
-        if (ttsEnabled && res.length > 0) {
-            speakText(res);
-        }
+        async function sendMessageViaOllama(text, fileObjs = [], isRegenerating = false, uiText = null) {
+            let displayText = uiText || text;
+            let uiMetadatas = [];
+            if (!Array.isArray(fileObjs) && fileObjs) fileObjs = [fileObjs];
+            if (fileObjs && fileObjs.length > 0) {
+                uiMetadatas = fileObjs.map(f => ({ type: f.type, name: f.name, size: f.sizeText || '', data: f.type === 'image' ? f.raw : null, citations: f.citations }));
+            }
+            if (!isRegenerating) renderMessage('user', displayText, uiMetadatas, false);
 
-    } else {
-
-        res = await promptAPI;
-
-        if (ttsEnabled) {
-            await displayWithTypingAndTTS(resId, res);
-        } else {
-            document.getElementById(resId).innerHTML =
-                renderMarkdown(res);
-        }
-    }
-
-    if (!res || res.trim() === '') {
-
-        res = '(Tidak ada respons dari model)';
-
-        document.getElementById(resId).innerHTML = res;
-    }
-
-    saveMessageToHistory('assistant', res, null);
-
-} catch (err) {
-
-    console.error("Gagal mendapatkan respons AI:", err);
-
-    res =
-        `❌ Gagal memproses permintaan: ${err.message || 'Sistem galat.'}`;
-
-    document.getElementById(resId).innerHTML =
-        `<span class="text-red-400 font-semibold">${res}</span>`;
-
-} finally {
-    finishLoadingBubble(resId, timeInterval, indicatorInterval, res);
-}
-        }
-
-        async function sendMessageViaOllama(text, fileObj = null, isRegenerating = false) {
-            // Render pesan user dulu SEBELUM ambil history,
-            // agar pesan user yang baru TIDAK masuk ke history yang dikirim ke AI
-            let uiMetadata = null;
-            if (fileObj) uiMetadata = { type: fileObj.type, name: fileObj.name, size: fileObj.sizeText || '', data: fileObj.type === 'image' ? fileObj.raw : null };
-            if (!isRegenerating) renderMessage('user', text, uiMetadata, false);
-
-            // Ambil riwayat SETELAH render (tapi sebelum save assistant)
-            // excludeLast=false karena renderMessage belum menyimpan ke DB (save=false)
-            // CATATAN: renderMessage dipanggil dengan save=true oleh default, jadi
-            // kita ambil history sebelum pesan user terbaru masuk DB.
-            // Solusi: simpan user ke DB secara eksplisit setelah ambil history.
             const history = await getChatHistoryFromDB(MAX_CONTEXT_TURNS * 2, false);
-
-            // Simpan pesan user ke DB secara eksplisit
-            // (renderMessage tidak melakukan save, karena di atas kita sudah render manual)
-            saveMessageToHistory('user', text, uiMetadata);
+            saveMessageToHistory('user', displayText, uiMetadatas);
 
             let finalPrompt = applyKaTeXPrompt(text);
 
-            // Lampiran dokumen: gabungkan isi dokumen ke dalam prompt
-            if (fileObj && fileObj.type === 'document') {
-                const { content: docContent, truncated: docTrunc, keptPercent: docPct, method: docMethod } =
-                    truncateDocumentContent(fileObj.raw || '', finalPrompt, aiSettings.systemPrompt);
-                const truncNote = docTrunc
-                    ? (docMethod === 'rag'
-                        ? `\n\n⚠️ [Dokumen panjang: AI memilih ${docPct}% bagian paling relevan via RAG chunking.]`
-                        : `\n\n⚠️ [Dokumen terlalu panjang. Hanya ${docPct}% bagian awal yang dikirim. Naikkan Max Tokens di pengaturan.]`)
-                    : '';
-                finalPrompt = `[Lampiran: "${fileObj.name}"]\n${docContent}${truncNote}\n\nInstruksi: ${finalPrompt}`;
+            if (fileObjs && fileObjs.length > 0) {
+                fileObjs.forEach(f => {
+                    if (f.type === 'document') {
+                        const { content: docContent, truncated: docTrunc, keptPercent: docPct, method: docMethod } =
+                            truncateDocumentContent(f.raw || '', finalPrompt, aiSettings.systemPrompt);
+                        const truncNote = docTrunc
+                            ? (docMethod === 'rag'
+                                ? `\n\n⚠️ [Dokumen panjang: AI memilih ${docPct}% bagian paling relevan via RAG chunking.]`
+                                : `\n\n⚠️ [Dokumen terlalu panjang. Hanya ${docPct}% bagian awal yang dikirim. Naikkan Max Tokens di pengaturan.]`)
+                            : '';
+                        finalPrompt = `[Lampiran: "${f.name}"]\n${docContent}${truncNote}\n\n${finalPrompt}`;
+                    }
+                });
             }
 
             // Web Search
@@ -3225,9 +3111,10 @@ try {
             const { timeInterval, indicatorInterval } = startLoadingTimers(resId, startTime);
 
             let res = '';
+            setGeneratingState(true);
             try {
                 // Kirim: sendToOllama sudah menyertakan system prompt + history + user
-                for await (const chunk of sendToOllama(finalPrompt, null, fileObj, history)) {
+                for await (const chunk of sendToOllama(finalPrompt, currentAbortController.signal, fileObjs, history)) {
                     res += chunk;
                     document.getElementById(resId).innerHTML = renderMarkdown(res);
                     scrollToBottom();
@@ -3236,9 +3123,15 @@ try {
                 if (ttsEnabled && res.length > 0) speakText(res);
                 saveMessageToHistory('assistant', res, null);
             } catch(err) {
-                res = `❌ Ollama Error: ${err.message}`;
-                document.getElementById(resId).innerHTML = `<span class="text-red-400 font-semibold">${res}</span>`;
+                if (err.name === 'AbortError') {
+                    res += "\n\n*[Dihentikan oleh pengguna]*";
+                    document.getElementById(resId).innerHTML = renderMarkdown(res);
+                } else {
+                    res = `❌ Ollama Error: ${err.message}`;
+                    document.getElementById(resId).innerHTML = `<span class="text-red-400 font-semibold">${res}</span>`;
+                }
             } finally {
+                setGeneratingState(false);
                 finishLoadingBubble(resId, timeInterval, indicatorInterval, res);
             }
         }
@@ -3295,9 +3188,10 @@ try {
             const { timeInterval, indicatorInterval } = startLoadingTimers(resId, startTime);
 
             let res = '';
+            setGeneratingState(true);
             try {
                 // sendToOpenAI sudah menyertakan system + safeHistory + user
-                for await (const chunk of sendToOpenAI(finalPrompt, null, fileObj, history)) {
+                for await (const chunk of sendToOpenAI(finalPrompt, currentAbortController.signal, fileObjs, history)) {
                     res += chunk;
                     document.getElementById(resId).innerHTML = renderMarkdown(res);
                     scrollToBottom();
@@ -3306,9 +3200,15 @@ try {
                 if (ttsEnabled && res.length > 0) speakText(res);
                 saveMessageToHistory('assistant', res, null);
             } catch(err) {
-                res = `❌ OpenAI Error: ${err.message}`;
-                document.getElementById(resId).innerHTML = `<span class="text-red-400 font-semibold">${res}</span>`;
+                if (err.name === 'AbortError') {
+                    res += "\n\n*[Dihentikan oleh pengguna]*";
+                    document.getElementById(resId).innerHTML = renderMarkdown(res);
+                } else {
+                    res = `❌ OpenAI Error: ${err.message}`;
+                    document.getElementById(resId).innerHTML = `<span class="text-red-400 font-semibold">${res}</span>`;
+                }
             } finally {
+                setGeneratingState(false);
                 finishLoadingBubble(resId, timeInterval, indicatorInterval, res);
             }
         }
@@ -3334,6 +3234,7 @@ try {
                     <div class="flex justify-start gap-2 items-center mt-3 pt-2.5 border-t border-white/5 w-full opacity-65 hover:opacity-100 transition-opacity overflow-x-auto custom-scrollbar">
                         <button onclick="copyToClipboard(\`\`, this)" id="${resId}-copy" class="text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5"><i class='bx bx-copy text-sm'></i><span>Salin</span></button>
                         <button onclick="regenerateLastResponse(this)" class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5"><i class='bx bx-refresh text-sm'></i><span>Ulangi</span></button>
+                        <button id="${resId}-pin" class="hidden shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white transition-all flex items-center gap-1.5"><i class='bx bx-pin text-sm'></i><span>Pin</span></button>
                     </div>
                 </div>`;
             return aiDiv;
@@ -3420,7 +3321,20 @@ try {
                         new Chart(canvas.getContext('2d'), config);
                     } catch (e) {
                         console.error("Gagal merender chart:", e);
-                        canvas.parentElement.innerHTML = `<div class="text-xs text-red-400 p-3 bg-red-500/10 rounded-xl">❌ Gagal merender chart: Pastikan AI mengirimkan format JSON Chart.js yang valid.<br><code class="mt-2 block bg-black/50 p-2 rounded">${e.message}</code></div>`;
+                        const rawConf = decodeURIComponent(canvas.getAttribute('data-config') || '');
+                        const encodedConf = escapeHtml(rawConf);
+                        canvas.parentElement.innerHTML = `
+<div class="text-xs text-red-400 p-3 bg-red-500/10 rounded-xl border border-red-500/20 relative chart-error-container">
+    <div class="font-bold flex flex-wrap items-center justify-between mb-1 gap-2">
+        <span class="flex items-center gap-1">❌ <span class="hidden sm:inline">JSON Chart.js Tidak Valid</span></span>
+        <div class="flex gap-2 z-10 pointer-events-auto">
+            <button onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(rawConf).replace(/'/g, "%27")}')); this.innerText='Tersalin!'" class="px-2 py-1 bg-red-500/20 hover:bg-red-500/40 rounded text-[10px] text-white transition-colors cursor-pointer">Salin</button>
+            <button onclick="retryChartRender(this)" class="px-2 py-1 bg-blue-600/80 hover:bg-blue-500 rounded text-[10px] text-white transition-colors cursor-pointer flex items-center gap-1">🔄 Koreksi & Render</button>
+        </div>
+    </div>
+    <p class="mt-1 mb-2 text-[10px] text-red-300 line-clamp-2" title="${escapeHtml(e.message)}">${escapeHtml(e.message.split('\n')[0])}</p>
+    <textarea class="w-full h-48 bg-black/60 p-2 rounded text-[10px] text-slate-300 font-mono leading-relaxed outline-none focus:ring-1 focus:ring-blue-500 resize-y chart-edit-area" spellcheck="false">${encodedConf}</textarea>
+</div>`;
                     }
                 });
 
@@ -3485,6 +3399,13 @@ div.innerHTML = `
     <textarea class="w-full h-32 bg-black/60 p-2 rounded text-[10px] text-slate-300 font-mono leading-relaxed outline-none focus:ring-1 focus:ring-blue-500 resize-y mermaid-edit-area" spellcheck="false">${encodedCode}</textarea>
 </div>`;
                         }
+                    });
+                }
+
+                // 3. Render Syntax Highlighting
+                if (window.hljs) {
+                    resDiv.querySelectorAll('pre code:not(.hljs)').forEach((block) => {
+                        hljs.highlightElement(block);
                     });
                 }
             }, 100);
@@ -3726,33 +3647,6 @@ div.innerHTML = `
             prompt.style.height = prompt.scrollHeight + 'px';
             updateCharCounter(prompt);
         }
-
-        // ===== QUICK CODE TEMPLATE BUTTONS =====
-        const codeTemplates = {
-            html: {
-                prompt: 'Buatkan halaman HTML lengkap dan modern menggunakan Tailwind CSS. Sertakan: header dengan navigasi, hero section dengan tombol CTA, section fitur dengan card, dan footer. Output hanya blok kode HTML saja, langsung bisa dirender di browser.',
-                label: 'HTML'
-            },
-            css: {
-                prompt: 'Buatkan komponen UI dengan HTML & CSS murni (tanpa framework). Buat sesuatu yang menarik seperti card dengan animasi hover, button dengan efek ripple, atau loading spinner yang elegan. Output kode lengkap di satu blok HTML yang self-contained.',
-                label: 'CSS'
-            },
-            js: {
-                prompt: 'Buatkan aplikasi JavaScript interaktif yang berguna: misalnya to-do list, kalkulator, timer countdown, atau quiz sederhana. Gunakan Vanilla JS modern (ES6+), HTML semantik, dan CSS yang rapi. Output satu file HTML lengkap dengan semua kode di dalamnya.',
-                label: 'JS'
-            },
-            py: {
-                prompt: 'Buatkan script Python yang bermanfaat dan langsung bisa dijalankan. Tambahkan komentar penjelasan di setiap bagian penting. Output di blok kode ```python.',
-                label: 'Python'
-            }
-        };
-
-        function insertCodeTemplate(type) {
-            const tpl = codeTemplates[type];
-            if (!tpl) return;
-            applyQuickPrompt(tpl.prompt);
-        }
-
 
         function updateCharCounter(textarea) {
             const counter = document.getElementById('char-counter');
@@ -4272,6 +4166,9 @@ div.innerHTML = `
             const transaction = db.transaction("history", "readwrite");
             const store = transaction.objectStore("history");
             store.add({ role, text, fileMetadata, timestamp: Date.now() });
+            transaction.oncomplete = () => {
+                updateContextViewer();
+            };
         }
 
         // AMBIL RIWAYAT PESAN (KONTEKS AI)
@@ -4324,127 +4221,6 @@ div.innerHTML = `
             }
         }
 
-        // ===== FITUR 6: ZIP FOLDER ANALYSIS =====
-        function triggerZipUpload() {
-            document.getElementById('zip-input').click();
-        }
-
-        function handleZipSelect(event) {
-            const file = event.target.files[0];
-            if (!file || !file.name.endsWith('.zip')) return;
-            processZipFile(file);
-            event.target.value = '';
-        }
-
-        async function processZipFile(file) {
-            const sizeText = (file.size / 1024).toFixed(1) + ' KB';
-            // Tampilkan status loading di area preview
-            document.getElementById('image-preview').classList.add('hidden');
-            document.getElementById('doc-preview-icon').classList.remove('hidden');
-            document.getElementById('image-preview-name').textContent = `📦 Membaca ${file.name}...`;
-            document.getElementById('image-preview-container').classList.remove('hidden');
-
-            try {
-                const zip = await JSZip.loadAsync(file);
-                const entries = [];
-                const textExtensions = ['.js','.ts','.jsx','.tsx','.html','.htm','.css','.py','.java','.c','.cpp','.h','.cs','.php','.rb','.go','.rs','.swift','.kt','.md','.txt','.json','.xml','.yaml','.yml','.toml','.env','.sh','.bash','.sql','.graphql','.vue','.svelte'];
-                const ignoreDirs = ['node_modules', '.git', 'dist', 'build', '__pycache__', '.next', 'vendor'];
-
-                zip.forEach((relativePath, zipEntry) => {
-                    // Skip folder yang tidak relevan
-                    if (ignoreDirs.some(d => relativePath.startsWith(d + '/') || relativePath.includes('/' + d + '/'))) return;
-                    entries.push({ path: relativePath, entry: zipEntry });
-                });
-
-                // Bangun file tree
-                const tree = buildFileTree(entries.map(e => e.path));
-                const treeHtml = renderFileTreeHtml(tree);
-
-                // Ekstrak konten file kode
-                let codeContext = '';
-                let codeFileCount = 0;
-                const MAX_CONTEXT_CHARS = 30000;
-
-                for (const { path, entry } of entries) {
-                    if (entry.dir) continue;
-                    const ext = '.' + path.split('.').pop().toLowerCase();
-                    if (!textExtensions.includes(ext)) continue;
-                    if (codeContext.length >= MAX_CONTEXT_CHARS) break;
-                    try {
-                        const content = await entry.async('string');
-                        if (content.trim().length === 0) continue;
-                        codeContext += `\n\n=== ${path} ===\n${content.substring(0, 4000)}`;
-                        codeFileCount++;
-                    } catch(e) { /* skip binary */ }
-                }
-
-                const totalFiles = entries.filter(e => !e.entry.dir).length;
-                const summary = `📦 **Project: ${file.name}** (${sizeText})\n- Total file: ${totalFiles}\n- File kode terbaca: ${codeFileCount}\n\n**Struktur Folder:**\n${treeHtml}\n\nKirim pertanyaan Anda tentang project ini!`;
-
-                selectedFile = {
-                    type: 'document',
-                    name: file.name,
-                    sizeText: `${totalFiles} file, ${sizeText}`,
-                    raw: `[ANALISIS PROJECT ZIP: ${file.name}]\nStruktur:\n${entries.map(e=>e.path).join('\n')}\n\nKonten file kode:\n${codeContext}`,
-                    treeHtml: treeHtml
-                };
-
-                document.getElementById('image-preview-name').textContent = `📦 ${file.name} (${totalFiles} file)`;
-
-                // Tampilkan tree di chat sebagai preview
-                const promptEl = document.getElementById('prompt');
-                if (!promptEl.value.trim()) {
-                    promptEl.value = 'Analisis struktur project ini dan berikan gambaran umum serta saran arsitektur kodenya.';
-                    handleTextareaInput(promptEl);
-                }
-            } catch(err) {
-                console.error('ZIP Error:', err);
-                alert('Gagal membaca file ZIP: ' + err.message);
-                document.getElementById('image-preview-container').classList.add('hidden');
-            }
-        }
-
-        function buildFileTree(paths) {
-            const root = {};
-            paths.forEach(p => {
-                const parts = p.split('/');
-                let node = root;
-                parts.forEach((part, i) => {
-                    if (!part) return;
-                    if (i === parts.length - 1 && !p.endsWith('/')) {
-                        node[part] = null; // File
-                    } else {
-                        if (!node[part]) node[part] = {};
-                        node = node[part];
-                    }
-                });
-            });
-            return root;
-        }
-
-        function renderFileTreeHtml(node, depth) {
-            depth = depth || 0;
-            const codeExts = ['js','ts','jsx','tsx','html','css','py','java','php','go','rs','cpp','c','cs'];
-            let html = '<ul>';
-            const entries = Object.entries(node || {}).sort(([a, av], [b, bv]) => {
-                const aIsDir = av !== null; const bIsDir = bv !== null;
-                if (aIsDir !== bIsDir) return aIsDir ? -1 : 1;
-                return a.localeCompare(b);
-            });
-            for (const [name, children] of entries) {
-                if (children !== null) {
-                    html += `<li><span class="tree-folder"><span class="tree-icon">📁</span>${name}</span>${renderFileTreeHtml(children, depth + 1)}</li>`;
-                } else {
-                    const ext = name.split('.').pop().toLowerCase();
-                    const isCode = codeExts.includes(ext);
-                    const icon = isCode ? '📄' : '🗒️';
-                    html += `<li><span class="tree-file${isCode ? ' code-file' : ''}"><span class="tree-icon">${icon}</span>${name}</span></li>`;
-                }
-            }
-            html += '</ul>';
-            return html;
-        }
-
         // PROSES SELEKSI BERKAS (GAMBAR ATAU MULTI-DOKUMEN: PDF, WORD, EXCEL, TEKS)
         function processSelectedFile(file) {
             const sizeText = (file.size / 1024).toFixed(1) + " KB";
@@ -4454,29 +4230,20 @@ div.innerHTML = `
                 // Handling Gambar (Multimodal)
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    selectedFile = {
+                    selectedFiles.push({
                         type: 'image',
                         name: file.name,
                         sizeText: sizeText,
-                        raw: e.target.result // Base64 Data URL
-                    };
-
-                    // Update UI Preview
-                    document.getElementById('image-preview').src = selectedFile.raw;
-                    document.getElementById('image-preview').classList.remove('hidden');
-                    document.getElementById('doc-preview-icon').classList.add('hidden');
-                    document.getElementById('image-preview-name').textContent = `${file.name} (${sizeText})`;
-                    document.getElementById('image-preview-container').classList.remove('hidden');
+                        raw: e.target.result
+                    });
+                    renderFilePreviews();
                 };
                 reader.readAsDataURL(file);
             }
             else if (file.type === 'application/pdf' || fileNameLower.endsWith('.pdf')) {
                 // Handling PDF (Ekstraksi Teks Sisi Klien)
                 const reader = new FileReader();
-                document.getElementById('image-preview-name').textContent = "Membaca berkas PDF...";
-                document.getElementById('image-preview-container').classList.remove('hidden');
-                document.getElementById('image-preview').classList.add('hidden');
-                document.getElementById('doc-preview-icon').classList.remove('hidden');
+                /* Loading PDF... */
 
                 reader.onload = async function(e) {
                     const typedarray = new Uint8Array(e.target.result);
@@ -4495,14 +4262,13 @@ div.innerHTML = `
                             throw new Error("PDF kosong atau berupa hasil pindaian gambar (Scanned PDF) tanpa layer teks biner.");
                         }
 
-                        selectedFile = {
+                        selectedFiles.push({
                             type: 'document',
                             name: file.name,
                             sizeText: `${pdf.numPages} halaman, ${sizeText}`,
                             raw: extractedText
-                        };
-
-                        document.getElementById('image-preview-name').textContent = `${file.name} (${pdf.numPages} hal)`;
+                        });
+                        renderFilePreviews();
                     } catch (err) {
                         alert("Gagal membaca dokumen PDF: " + err.message);
                         removeSelectedFile();
@@ -4610,11 +4376,49 @@ div.innerHTML = `
             }
         }
 
-        function removeSelectedFile() {
-            selectedFile = null;
-            document.getElementById('image-preview-container').classList.add('hidden');
-            document.getElementById('image-preview').src = "";
+        function renderFilePreviews() {
+            const container = document.getElementById('image-preview-container');
+            if (selectedFiles.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            container.classList.remove('hidden');
+            let html = '';
+            selectedFiles.forEach((file, index) => {
+                if (file.type === 'image') {
+                    html += `
+                    <div class="flex flex-col items-center gap-1 shrink-0 bg-white/5 p-2 rounded-xl border border-white/10 relative group">
+                        <img src="${file.raw}" alt="preview" class="h-14 w-14 object-cover rounded-lg border border-white/10">
+                        <p class="text-[9px] font-semibold text-slate-300 w-14 truncate text-center">${file.name}</p>
+                        <button onclick="removeSelectedFile(${index})" class="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class='bx bx-x text-xs'></i>
+                        </button>
+                    </div>`;
+                } else {
+                    html += `
+                    <div class="flex flex-col items-center gap-1 shrink-0 bg-white/5 p-2 rounded-xl border border-white/10 relative group">
+                        <div class="h-14 w-14 bg-gemini-blue/10 border border-gemini-blue/30 rounded-lg flex items-center justify-center text-gemini-blue">
+                            <i class='bx bx-file text-xl'></i>
+                        </div>
+                        <p class="text-[9px] font-semibold text-slate-300 w-14 truncate text-center">${file.name}</p>
+                        <button onclick="removeSelectedFile(${index})" class="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class='bx bx-x text-xs'></i>
+                        </button>
+                    </div>`;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function removeSelectedFile(index) {
+            if (index !== undefined) {
+                selectedFiles.splice(index, 1);
+            } else {
+                selectedFiles = [];
+            }
             document.getElementById('file-input').value = "";
+            renderFilePreviews();
         }
 
         // ===== FUNGSI VOICE INPUT BAHASA INDONESIA =====
@@ -4787,16 +4591,16 @@ div.innerHTML = `
         function sendMessage() {
             const promptEl = document.getElementById('prompt');
             const text = promptEl.value.trim();
-            if (!text && !selectedFile) return;
+            if (!text && selectedFiles.length === 0) return;
 
             lastPromptText = text;
-            sendMessageWithPayload(text, selectedFile);
+            sendMessageWithPayload(text, [...selectedFiles]);
 
             // Setel ulang UI input
             promptEl.value = "";
             promptEl.style.height = 'auto';
             updateCharCounter(promptEl);
-            removeSelectedFile();
+            removeSelectedFile(); // clear all
         }
 
         // SYSTEM TOGGLE SIDEBAR (UNIVERSAL UNTUK DESKTOP & SELULER)
@@ -4910,12 +4714,17 @@ div.innerHTML = `
         function initializeResponseCopyButton(resId, text) {
             const button = document.getElementById(`${resId}-copy`);
             if (!button) return;
-            button.addEventListener('click', async () => {
+            
+            // Hapus atribut onclick bawaan yang menyalin string kosong ""
+            button.removeAttribute('onclick');
+            
+            // Gunakan event listener agar aman dari karakter escape
+            button.onclick = async () => {
                 const success = await writeTextToClipboard(text);
                 const originalText = button.innerHTML;
-                button.innerHTML = success ? '✔ Tersalin' : '❌ Gagal';
+                button.innerHTML = success ? '<i class="bx bx-check"></i><span>Tersalin</span>' : '<i class="bx bx-x"></i><span>Gagal</span>';
                 setTimeout(() => { button.innerHTML = originalText; }, 2000);
-            });
+            };
         }
 
         // ===== FUNGSI EXPORT KE DOCX (Menggunakan JSZip) =====
@@ -5599,7 +5408,7 @@ div.innerHTML = `
                 if (finalCode.includes('<head>')) {
                     finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
                 } else if (!finalCode.includes('<html')) {
-                    finalCode = '<!DOCTYPE html><html><head><scr' + 'ipt src="https://cdn.tailwindcss.com"></scr' + 'ipt></head><body class="p-4 bg-white">' + finalCode + '</body></html>';
+                    finalCode = `<!DOCTYPE html><html><head><script src="https://cdn.tailwindcss.com"></` + `script></head><body class="p-4 bg-white">${finalCode}</body></html>`;
                 }
             }
 
@@ -5619,101 +5428,13 @@ div.innerHTML = `
         }
 
         let splitCodeMirror = null;
-
-        // ===== FITUR 3: QUICK ACTION TOOLTIPS =====
-        function initCodeTooltip() {
-            if (document.getElementById('code-action-tooltip')) return;
-            const tooltip = document.createElement('div');
-            tooltip.id = 'code-action-tooltip';
-            tooltip.innerHTML = `
-                <button class="tip-explain" onclick="sendTooltipAction('explain')" title="Jelaskan kode ini ke AI">
-                    <i class='bx bx-search-alt-2 text-sm'></i> Jelaskan
-                </button>
-                <div class="tip-divider"></div>
-                <button class="tip-bug" onclick="sendTooltipAction('bug')" title="Temukan bug pada kode ini">
-                    <i class='bx bx-bug text-sm'></i> Cari Bug
-                </button>
-                <div class="tip-divider"></div>
-                <button class="tip-refactor" onclick="sendTooltipAction('refactor')" title="Refactor kode ini">
-                    <i class='bx bx-code-block text-sm'></i> Refactor
-                </button>
-            `;
-            tooltip.style.display = 'none';
-            document.body.appendChild(tooltip);
-        }
-
-        function sendTooltipAction(action) {
-            if (!splitCodeMirror) return;
-            const selectedCode = splitCodeMirror.getSelection();
-            if (!selectedCode.trim()) return;
-            const actionMap = {
-                explain: `Jelaskan kode berikut secara detail, langkah demi langkah:\n\`\`\`\n${selectedCode}\n\`\`\``,
-                bug: `Cari dan identifikasi bug, error, atau potensi masalah pada kode berikut. Berikan penjelasan dan solusinya:\n\`\`\`\n${selectedCode}\n\`\`\``,
-                refactor: `Refactor kode berikut agar lebih bersih, efisien, dan mengikuti best practice. Jelaskan perubahan yang dilakukan:\n\`\`\`\n${selectedCode}\n\`\`\``
-            };
-            const promptEl = document.getElementById('prompt');
-            promptEl.value = actionMap[action];
-            handleTextareaInput(promptEl);
-            document.getElementById('code-action-tooltip').style.display = 'none';
-            promptEl.focus();
-        }
-
-        // ===== FITUR 4: EDITOR TAB SWITCHER =====
-        function switchEditorTab(tab) {
-            const tabs = ['editor', 'preview', 'console'];
-            tabs.forEach(t => {
-                const btn = document.getElementById('etab-' + t);
-                if (btn) btn.classList.toggle('active', t === tab);
-            });
-            document.getElementById('editor-code-panel').style.display = tab === 'editor' ? 'block' : 'none';
-            document.getElementById('editor-preview-panel').style.display = tab === 'preview' ? 'block' : 'none';
-            document.getElementById('editor-console-panel').style.display = tab === 'console' ? 'flex' : 'none';
-            if (tab === 'editor' && splitCodeMirror) {
-                setTimeout(() => splitCodeMirror.refresh(), 50);
-            }
-        }
-
-        function clearConsole() {
-            const list = document.getElementById('console-output-list');
-            list.innerHTML = '<p class="text-slate-600 text-[11px] p-4 text-center">Console cleared.</p>';
-            const badge = document.getElementById('console-error-badge');
-            if (badge) badge.classList.add('hidden');
-        }
-
-        function appendConsoleEntry(type, args) {
-            const list = document.getElementById('console-output-list');
-            const p = document.querySelector('#console-output-list > p');
-            if (p && p.textContent.includes('tampil di sini')) p.remove();
-            const entry = document.createElement('div');
-            entry.className = 'console-entry ' + type;
-            const badge = document.createElement('span');
-            badge.className = 'console-badge';
-            badge.textContent = type.toUpperCase();
-            const msg = document.createElement('span');
-            msg.textContent = args.map(a => {
-                try { return typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a); } catch(e) { return String(a); }
-            }).join(' ');
-            entry.appendChild(badge);
-            entry.appendChild(msg);
-            list.appendChild(entry);
-            list.scrollTop = list.scrollHeight;
-            if (type === 'error') {
-                const badge2 = document.getElementById('console-error-badge');
-                if (badge2) badge2.classList.remove('hidden');
-            }
-        }
-
-        function openSplitEditor(codeRaw, langHint) {
+        function openSplitEditor(codeRaw) {
             let finalCode = codeRaw;
-            const lang = (langHint || '').toLowerCase();
-
-            if (lang === 'html' || lang === 'htm' || lang === '' || (!lang && finalCode && finalCode.includes('<'))) {
-                if (finalCode && !finalCode.includes('tailwindcss.com') && !finalCode.includes('cdn.tailwindcss.com')) {
-                    if (finalCode.includes('<head>')) {
-                        finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
-                    } else if (!finalCode.includes('<html')) {
-                        finalCode = '<!DOCTYPE html><html><head><scr' + 'ipt src="https://cdn.tailwindcss.com"></scr' + 'ipt></head><body class="p-4 bg-white">' + finalCode + '</body></html>';
-                    }
+            if (finalCode && !finalCode.includes('tailwindcss.com') && !finalCode.includes('cdn.tailwindcss.com')) {
+                if (finalCode.includes('<head>')) {
+                    finalCode = finalCode.replace('<head>', '<head>\n<script src="https://cdn.tailwindcss.com"></' + 'script>');
+                } else if (!finalCode.includes('<html')) {
+                    finalCode = `<!DOCTYPE html><html><head><script src="https://cdn.tailwindcss.com"></` + `script></head><body class="p-4 bg-white">${finalCode}</body></html>`;
                 }
             }
 
@@ -5721,59 +5442,23 @@ div.innerHTML = `
             editorArea.classList.remove('w-0');
             editorArea.classList.add('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
 
-            // Tentukan mode CodeMirror berdasarkan bahasa
-            const modeMap = { html: 'htmlmixed', htm: 'htmlmixed', css: 'css', js: 'javascript', javascript: 'javascript', ts: 'javascript', typescript: 'javascript', python: 'python', py: 'python', java: 'clike', c: 'clike', cpp: 'clike', 'c++': 'clike', cs: 'clike', php: 'php', md: 'markdown', markdown: 'markdown' };
-            const cmMode = modeMap[lang] || 'htmlmixed';
-
             if (!splitCodeMirror) {
                 splitCodeMirror = CodeMirror.fromTextArea(document.getElementById('split-code-textarea'), {
-                    mode: cmMode,
+                    mode: "htmlmixed",
                     theme: "material-darker",
                     lineNumbers: true,
                     autoCloseTags: true,
-                    autoCloseBrackets: true,
-                    lineWrapping: false,
-                    tabSize: 2,
-                    indentWithTabs: false,
+                    autoCloseBrackets: true
                 });
                 splitCodeMirror.setSize("100%", "100%");
 
-                // Live reload debounce
                 let debounceTimer;
                 splitCodeMirror.on('change', () => {
                     clearTimeout(debounceTimer);
-                    debounceTimer = setTimeout(runSplitEditorPreview, 1200);
+                    debounceTimer = setTimeout(runSplitEditorPreview, 1000);
                 });
-
-                // FITUR 3: Tooltip on selection
-                initCodeTooltip();
-                splitCodeMirror.on('cursorActivity', () => {
-                    const sel = splitCodeMirror.getSelection();
-                    const tip = document.getElementById('code-action-tooltip');
-                    if (!tip) return;
-                    if (sel && sel.trim().length > 5) {
-                        const coords = splitCodeMirror.cursorCoords(false, 'window');
-                        tip.style.display = 'flex';
-                        tip.style.left = Math.min(coords.left, window.innerWidth - 260) + 'px';
-                        tip.style.top = (coords.top - 44) + 'px';
-                    } else {
-                        tip.style.display = 'none';
-                    }
-                });
-            } else {
-                splitCodeMirror.setOption('mode', cmMode);
             }
-
-            // Update lang badge
-            const langBadge = document.getElementById('editor-lang-badge');
-            if (langBadge && lang) {
-                langBadge.textContent = lang;
-                langBadge.classList.remove('hidden');
-            }
-
             splitCodeMirror.setValue(finalCode || '');
-            switchEditorTab('editor');
-            clearConsole();
             setTimeout(() => splitCodeMirror.refresh(), 300);
             runSplitEditorPreview();
         }
@@ -5782,48 +5467,13 @@ div.innerHTML = `
             const editorArea = document.getElementById('editor-area');
             editorArea.classList.remove('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
             editorArea.classList.add('w-0');
-            const tip = document.getElementById('code-action-tooltip');
-            if (tip) tip.style.display = 'none';
         }
 
         function runSplitEditorPreview() {
             if (!splitCodeMirror) return;
-            let code = splitCodeMirror.getValue();
-            // Inject console interceptor
-            const consoleScript = '<scr' + 'ipt>\n' +
-'(function(){\n' +
-'    var _orig = { log: console.log, error: console.error, warn: console.warn, info: console.info };\n' +
-'    ["log","error","warn","info"].forEach(function(t){\n' +
-'        console[t] = function() {\n' +
-'            var args = Array.prototype.slice.call(arguments);\n' +
-'            window.parent.postMessage({ type: "console", level: t, args: args.map(function(a){ try{ return typeof a === "object" ? JSON.stringify(a, null, 2) : String(a); }catch(e){ return String(a); } }) }, "*");\n' +
-'            _orig[t].apply(console, arguments);\n' +
-'        };\n' +
-'    });\n' +
-'    window.addEventListener("error", function(e){\n' +
-'        window.parent.postMessage({ type: "console", level: "error", args: ["[Uncaught] " + e.message + " (" + e.filename + ":" + e.lineno + ")"] }, "*");\n' +
-'    });\n' +
-'})();\n' +
-'</scr' + 'ipt>';
-
-            if (code.includes('</head>')) {
-                code = code.replace('</head>', consoleScript + '</head>');
-            } else if (code.includes('<body')) {
-                code = code.replace('<body', consoleScript + '<body');
-            } else {
-                code = consoleScript + code;
-            }
-
+            const code = splitCodeMirror.getValue();
             const iframe = document.getElementById('split-preview-iframe');
             iframe.srcdoc = code;
-
-            // Tangkap pesan dari iframe
-            window.__consoleListener = window.__consoleListener || window.addEventListener('message', function(e) {
-                if (e.data && e.data.type === 'console') {
-                    appendConsoleEntry(e.data.level, e.data.args);
-                }
-            });
-            switchEditorTab('preview');
         }
 
         // ===== FITUR 3: CHROME TRANSLATION API =====
@@ -5993,165 +5643,114 @@ div.innerHTML = `
 
             if (fileObj) removeSelectedFile();
         }
+    
 
-        // ===== FITUR 5: SNIPPET LIBRARY =====
-        function saveSnippet(code, lang, btn) {
-            const snippets = JSON.parse(localStorage.getItem('nano_snippets') || '[]');
-            const name = prompt('Nama snippet (opsional):', lang + '_' + Date.now().toString(36)) || (lang + '_snippet');
-            if (!name) return;
-            const snippet = {
-                id: Date.now().toString(36) + Math.random().toString(36).slice(2),
-                name: name,
-                lang: lang || 'code',
-                code: code,
-                date: new Date().toLocaleDateString('id-ID')
-            };
-            snippets.unshift(snippet);
-            localStorage.setItem('nano_snippets', JSON.stringify(snippets));
-            updateSnippetBadge();
-            // Visual feedback
-            if (btn) {
-                const origHTML = btn.innerHTML;
-                btn.innerHTML = `<i class='bx bx-check text-sm'></i> Tersimpan!`;
-                btn.classList.remove('text-amber-500/70');
-                btn.classList.add('text-emerald-400');
-                setTimeout(() => { btn.innerHTML = origHTML; btn.classList.remove('text-emerald-400'); btn.classList.add('text-amber-500/70'); }, 1800);
+        function togglePinMessage(btn, rawText) {
+            let pinned = JSON.parse(localStorage.getItem('pinnedMessages') || '[]');
+            const index = pinned.findIndex(m => m === rawText);
+            if (index === -1) {
+                pinned.push(rawText);
+                btn.innerHTML = `<i class='bx bxs-pin text-sm'></i><span>Unpin</span>`;
+                btn.classList.add('text-gemini-blue');
+                btn.classList.remove('text-slate-300');
+            } else {
+                pinned.splice(index, 1);
+                btn.innerHTML = `<i class='bx bx-pin text-sm'></i><span>Pin</span>`;
+                btn.classList.remove('text-gemini-blue');
+                btn.classList.add('text-slate-300');
             }
+            localStorage.setItem('pinnedMessages', JSON.stringify(pinned));
         }
 
-        function loadSnippets() {
-            return JSON.parse(localStorage.getItem('nano_snippets') || '[]');
-        }
-
-        function deleteSnippet(id) {
-            if (!confirm('Hapus snippet ini?')) return;
-            const snippets = loadSnippets().filter(s => s.id !== id);
-            localStorage.setItem('nano_snippets', JSON.stringify(snippets));
-            updateSnippetBadge();
-            renderSnippetLibrary();
-        }
-
-        function updateSnippetBadge() {
-            const snippets = loadSnippets();
-            const badge = document.getElementById('snippet-count-badge');
-            if (badge) badge.textContent = snippets.length;
-        }
-
-        function renderSnippetLibrary() {
-            const container = document.getElementById('snippet-library-list');
-            if (!container) return;
-            const query = (document.getElementById('snippet-search')?.value || '').toLowerCase();
-            let snippets = loadSnippets();
-            if (query) snippets = snippets.filter(s => s.name.toLowerCase().includes(query) || s.lang.toLowerCase().includes(query) || s.code.toLowerCase().includes(query));
-
-            if (!snippets.length) {
-                container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-4">' + (query ? 'Tidak ditemukan.' : 'Belum ada snippet tersimpan.') + '</p>';
+        function showPinnedMessages() {
+            const pinned = JSON.parse(localStorage.getItem('pinnedMessages') || '[]');
+            if (pinned.length === 0) {
+                alert('Tidak ada pesan yang disematkan.');
                 return;
             }
-            container.innerHTML = snippets.map(s => `
-                <div class="snippet-card">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-semibold text-slate-200 truncate flex-1 mr-2">${escapeHtml(s.name)}</span>
-                        <span class="snippet-lang-badge">${escapeHtml(s.lang)}</span>
-                    </div>
-                    <pre class="text-[10px] text-slate-400 bg-black/30 rounded-lg p-2 overflow-x-auto max-h-16 font-mono leading-relaxed">${escapeHtml(s.code.substring(0, 200))}${s.code.length > 200 ? '...' : ''}</pre>
-                    <div class="flex items-center gap-1.5 mt-2">
-                        <button onclick="copyToClipboard(${JSON.stringify(s.code)}, this)" class="flex-1 text-[10px] py-1 bg-white/5 hover:bg-gemini-blue/20 border border-white/5 hover:border-gemini-blue/30 rounded-lg text-slate-300 hover:text-gemini-blue transition-all flex items-center justify-center gap-1">
-                            <i class='bx bx-copy text-xs'></i> Salin
-                        </button>
-                        <button onclick="openSplitEditor(${JSON.stringify(s.code)}, '${escapeHtml(s.lang)}')" class="flex-1 text-[10px] py-1 bg-white/5 hover:bg-gemini-purple/20 border border-white/5 hover:border-gemini-purple/30 rounded-lg text-slate-300 hover:text-gemini-purple transition-all flex items-center justify-center gap-1">
-                            <i class='bx bx-code-alt text-xs'></i> Editor
-                        </button>
-                        <button onclick="deleteSnippet('${s.id}')" class="text-[10px] py-1 px-2 bg-white/5 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 rounded-lg text-slate-500 hover:text-red-400 transition-all">
-                            <i class='bx bx-trash text-xs'></i>
-                        </button>
-                    </div>
-                    <div class="text-[9px] text-slate-600 mt-1">${s.date}</div>
+            let html = '<div class="space-y-4">';
+            pinned.forEach((msg, idx) => {
+                html += `
+                <div class="p-3 bg-white/5 border border-white/10 rounded-xl relative">
+                    <p class="text-sm text-slate-200 line-clamp-3">${escapeHtml(msg)}</p>
+                    <button onclick="unpinFromList(${idx})" class="absolute top-2 right-2 text-red-400 hover:text-red-300">
+                        <i class='bx bx-trash'></i>
+                    </button>
+                    <button onclick="copyToClipboard(\`${escapeHtmlForJsString(msg)}\`, this)" class="mt-2 text-[10px] bg-white/10 px-2 py-1 rounded text-slate-300">Salin</button>
+                </div>`;
+            });
+            html += '</div>';
+            
+            // Reusing Session modal container just for display
+            const modal = document.getElementById('session-management-modal');
+            const container = document.getElementById('sessions-list-container');
+            document.getElementById('no-sessions-text').style.display = 'none';
+            container.innerHTML = html;
+            modal.classList.remove('hidden');
+        }
+
+        function unpinFromList(idx) {
+            let pinned = JSON.parse(localStorage.getItem('pinnedMessages') || '[]');
+            pinned.splice(idx, 1);
+            localStorage.setItem('pinnedMessages', JSON.stringify(pinned));
+            showPinnedMessages(); // refresh
+        }
+
+        function editUserMessage(btn, text) {
+            const wrapper = btn.closest('.chat-bubble-user');
+            if (!wrapper) return;
+            const contentDiv = wrapper.querySelector('.prose');
+            
+            // Change to textarea
+            contentDiv.innerHTML = `
+                <textarea class="w-full bg-[#1e1f20] text-slate-200 p-2 rounded border border-white/20 text-sm mt-2" rows="3">${escapeHtml(text)}</textarea>
+                <div class="flex gap-2 justify-end mt-2">
+                    <button class="cancel-edit px-3 py-1 bg-white/10 hover:bg-white/20 rounded text-[10px]">Batal</button>
+                    <button class="save-edit px-3 py-1 bg-gemini-blue hover:bg-blue-500 text-white rounded text-[10px]">Simpan & Kirim Ulang</button>
                 </div>
-            `).join('');
-        }
+            `;
+            
+            // hide action bar
+            wrapper.querySelector('.user-action-bar').style.display = 'none';
 
-        // ===== FITUR BARU: THEME SWITCHER =====
-        function changeEditorTheme() {
-            const select = document.getElementById('editor-theme-select');
-            const theme = select.value;
-            localStorage.setItem('vision_code_theme', theme);
-            
-            // Cek apakah css tema sudah di-load
-            if (!document.getElementById('theme-' + theme) && theme !== 'material-darker') {
-                const link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.id = 'theme-' + theme;
-                link.href = `https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/${theme}.min.css`;
-                document.head.appendChild(link);
-            }
-            
-            if (splitCodeMirror) {
-                splitCodeMirror.setOption('theme', theme);
-            }
-        }
+            contentDiv.querySelector('.cancel-edit').onclick = () => {
+                contentDiv.innerHTML = escapeHtml(text);
+                wrapper.querySelector('.user-action-bar').style.display = 'flex';
+            };
 
-        // ===== FITUR BARU: EXPORT PROJECT =====
-        function exportEditorCode() {
-            if (!splitCodeMirror) return;
-            const code = splitCodeMirror.getValue();
-            if (!code.trim()) {
-                showToast('Editor kosong, tidak ada yang diunduh.', 'error');
-                return;
-            }
-            
-            const badge = document.getElementById('editor-lang-badge').textContent.toLowerCase();
-            let ext = badge || 'html';
-            if (ext === 'htm') ext = 'html';
-            else if (ext === 'javascript') ext = 'js';
-            else if (ext === 'python') ext = 'py';
-            else if (ext === 'markdown') ext = 'md';
-            
-            const blob = new Blob([code], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `vision_code_export_${new Date().getTime()}.${ext}`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Berkas berhasil diunduh.', 'success');
-        }
-
-        // ===== FITUR BARU: KEYBOARD SHORTCUTS =====
-        window.addEventListener('keydown', (e) => {
-            // 1. Ctrl+Enter / Cmd+Enter untuk kirim chat
-            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                const promptEl = document.getElementById('prompt');
-                if (document.activeElement === promptEl && promptEl.value.trim() !== '') {
-                    e.preventDefault();
-                    sendMessage();
-                }
-            }
-            // 2. Ctrl+Shift+E untuk toggle editor
-            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
-                e.preventDefault();
-                const editorArea = document.getElementById('editor-area');
-                if (editorArea.classList.contains('w-0')) {
-                    if (splitCodeMirror && splitCodeMirror.getValue().trim()) {
-                        editorArea.classList.remove('w-0');
-                        editorArea.classList.add('w-1/2', 'md:w-[45%]', 'lg:w-[40%]');
-                        setTimeout(() => splitCodeMirror.refresh(), 300);
+            contentDiv.querySelector('.save-edit').onclick = () => {
+                const newText = contentDiv.querySelector('textarea').value.trim();
+                if (!newText) return;
+                
+                if (!db) return;
+                // Delete everything in DB to clear history, then just send new message
+                const transaction = db.transaction("history", "readwrite");
+                const store = transaction.objectStore("history");
+                store.clear().onsuccess = () => {
+                    // Update UI 
+                    contentDiv.innerHTML = escapeHtml(newText);
+                    wrapper.querySelector('.user-action-bar').style.display = 'flex';
+                    // We remove all next siblings from the parent message container to simulate history truncated
+                    const allMsgs = document.getElementById('messages');
+                    const currentMsgDiv = wrapper.closest('.max-w-4xl');
+                    let next = currentMsgDiv.nextElementSibling;
+                    while(next) {
+                        const toRemove = next;
+                        next = next.nextElementSibling;
+                        toRemove.remove();
                     }
-                } else {
-                    closeSplitEditor();
-                }
-            }
-            // 3. Escape untuk tutup modal/editor
-            if (e.key === 'Escape') {
-                closeAISettingsModal();
-                closePreviewModal();
-            }
-        });
+                    
+                    // Trigger send new payload
+                    sendMessageWithPayload(newText, []);
+                };
+            };
+        }
 
-        // ===== KNOWLEDGE BASE (RAG) =====
-        let featureExtractor = null;
+        // ================= KNOWLEDGE BASE (KB) & RAG =================
+        // ================= KNOWLEDGE BASE (KB) & RAG =================
+
+
+                let featureExtractor = null;
 
         async function initFeatureExtractor() {
             if (featureExtractor) return featureExtractor;
@@ -6231,7 +5830,7 @@ div.innerHTML = `
                         });
                         
                         scoredChunks.sort((a, b) => b.score - a.score);
-                        scoredChunks = scoredChunks.filter(c => c.score > 0.25); // Threshold RAG
+                        scoredChunks = scoredChunks.filter(c => c.score > 0.25);
                         
                         resolve(scoredChunks.slice(0, topK));
                     };
@@ -6240,12 +5839,15 @@ div.innerHTML = `
         }
 
         function chunkText(text, chunkSize = 1000, overlap = 200) {
+            // Semantic Chunking: Split by double newline (paragraphs)
             const paragraphs = text.split(/\n\s*\n/);
             const chunks = [];
             let currentChunk = "";
+
             for (const para of paragraphs) {
                 if (currentChunk.length + para.length > chunkSize && currentChunk.length > 0) {
                     chunks.push(currentChunk.trim());
+                    // Create overlap by taking the last few words
                     const words = currentChunk.split(' ');
                     const overlapWords = words.slice(-Math.floor(overlap / 5)).join(' ');
                     currentChunk = overlapWords + "\n\n" + para;
@@ -6271,9 +5873,10 @@ div.innerHTML = `
             document.getElementById('kb-progress-container').classList.remove('hidden');
 
             try {
+                // Gunakan fungsi readFileToText yang sudah ada di sistem
                 let text = '';
-                // Asumsikan pdfjsLib dan mammoth sudah diload di vision_code.html
-                if (file.name.endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
+                if (file.name.endsWith('.pdf')) {
+                    // Gunakan fungsi ekstrak PDF yang ada
                     const arrayBuffer = await file.arrayBuffer();
                     const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
                     for (let i = 1; i <= pdf.numPages; i++) {
@@ -6283,7 +5886,7 @@ div.innerHTML = `
                         document.getElementById('kb-progress-percentage').innerText = Math.round((i/pdf.numPages)*30) + "%";
                         document.getElementById('kb-progress-bar').style.width = Math.round((i/pdf.numPages)*30) + "%";
                     }
-                } else if (file.name.endsWith('.docx') && typeof mammoth !== 'undefined') {
+                } else if (file.name.endsWith('.docx')) {
                     const arrayBuffer = await file.arrayBuffer();
                     const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
                     text = result.value;
@@ -6303,16 +5906,20 @@ div.innerHTML = `
                 const chunks = chunkText(text, 1000, 200);
                 let savedChunks = 0;
                 
+                // Simpan metadata file di transaksi terpisah agar tidak kedaluwarsa
                 const txFile = db.transaction('kb_files', 'readwrite');
                 txFile.objectStore('kb_files').add({ id: fileId, name: fileName, size: file.size, timestamp: Date.now() });
 
                 for (let i = 0; i < chunks.length; i++) {
                     const chunkTextData = chunks[i];
+                    
+                    // Beri jeda kecil agar main thread tidak freeze & UI progress bar ter-update
                     await new Promise(r => setTimeout(r, 15));
                     
                     const embedding = await extractEmbedding(chunkTextData);
                     
                     if (embedding) {
+                        // Simpan chunk di transaksi baru setelah await
                         const txChunk = db.transaction('kb_chunks', 'readwrite');
                         txChunk.objectStore('kb_chunks').add({
                             id: fileId + '_' + i,
@@ -6370,40 +5977,26 @@ div.innerHTML = `
             const tx = db.transaction(['kb_files', 'kb_chunks'], 'readwrite');
             tx.objectStore('kb_files').delete(fileId);
             
-            // Delete associated chunks
+            // Delete associated chunks (Inefficient without index cursor, but works for local)
             const chunkStore = tx.objectStore('kb_chunks');
-            chunkStore.openCursor().onsuccess = (e) => {
+            const index = chunkStore.index('fileId');
+            const request = index.openCursor(IDBKeyRange.only(fileId));
+            request.onsuccess = (e) => {
                 const cursor = e.target.result;
                 if (cursor) {
-                    if (cursor.value.fileId === fileId) {
-                        cursor.delete();
-                    }
+                    cursor.delete();
                     cursor.continue();
                 }
             };
             
-            tx.oncomplete = () => renderKBList();
+            tx.oncomplete = () => {
+                renderKBList();
+            };
         }
 
-        // Init saat halaman load
-        window.addEventListener('DOMContentLoaded', () => {
-            updateSnippetBadge();
-            // Jeda sedikit untuk menunggu IndexedDB siap
-            setTimeout(() => {
-                if(db) renderKBList();
-            }, 500);
-            // Load theme dari localStorage jika ada
-            const savedTheme = localStorage.getItem('vision_code_theme');
-            if (savedTheme) {
-                const select = document.getElementById('editor-theme-select');
-                if (select) {
-                    select.value = savedTheme;
-                    changeEditorTheme();
-                }
-            }
-        });
 
-    </script>
+
+</script>
     <!-- Id Tag Unik untuk pergantian dinamis tema highlight.js -->
     <link id="hljs-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
 </body>
